@@ -142,4 +142,3 @@ src/
 ├── types/                    Shared TypeScript types
 └── constant/                 UI strings
 ```
-# Inforiver-config-convertor
