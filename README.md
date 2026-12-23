@@ -4,7 +4,7 @@ Converts Inforiver Analytics+ visual configurations into readable Markdown brief
 
 Built with Next.js 16 (App Router), React 19, TypeScript, and Fluent UI v9.
 
-> **Deployment scope:** The app is designed to run on the user's own machine. The `/api/model` route accepts requests from `localhost` only, and there is no sign-in or rate limiting. Do not expose it on a public or shared network.
+> **Public deployment:** The app has no sign-in or rate limiting. When `DEFAULT_MODEL_KEY` is set on a hosted deployment, anyone who can open the app can use that key through the Default provider. Use a free model or a key with a spending limit.
 
 ## Features
 
@@ -45,6 +45,7 @@ Settings are read from `.env` in the project root. The file is listed in `.gitig
 | `DEFAULT_MODEL_KEY` | For the Default provider | OpenRouter API key used by the Default provider. |
 | `DEFAULT_MODEL_ID` | For the Default provider | OpenRouter model ID used by the Default provider, for example `openai/gpt-4o-mini`. |
 | `LLM_ALLOWED_PROVIDER_ORIGINS` | For Azure OpenAI and Custom | Comma-separated list of exact origins the server may call, for example `https://my-resource.openai.azure.com,http://127.0.0.1:11434`. Include the scheme and any non-default port, without a path or trailing slash. |
+| `APP_ALLOWED_HOSTS` | For custom domains | Comma-separated hosts the app is served from, for example `converter.example.com`. Not needed for `localhost` or `*.vercel.app` domains. |
 
 Example:
 
@@ -75,7 +76,17 @@ yarn build
 yarn start
 ```
 
-Stop any other process using port 5178 before starting. The production server binds to `127.0.0.1` and has the same localhost-only scope described at the top of this file.
+Stop any other process using port 5178 before starting. The production server binds to `127.0.0.1`.
+
+## Deploying to Vercel
+
+1. Import the GitHub repository in Vercel. The Next.js preset and default build settings work as is.
+2. In **Project Settings → Environment Variables**, add the variables from [Configuration](#configuration). The `.env` file is not committed, so it is not used on Vercel.
+3. Keep **Automatically expose System Environment Variables** turned on. The API uses `VERCEL_URL`, `VERCEL_BRANCH_URL`, and `VERCEL_PROJECT_PRODUCTION_URL` to accept requests from the deployment's own domains.
+4. If you add a custom domain, list it in `APP_ALLOWED_HOSTS`.
+5. Redeploy after changing environment variables.
+
+Custom providers on `localhost` cannot be reached from Vercel. Long conversions are limited by the function duration of your Vercel plan.
 
 ## LLM providers
 
@@ -98,7 +109,7 @@ Provider requests time out after 180 seconds.
 - **Default provider key:** stays on the server and is never sent to the browser.
 - **Other provider keys:** sent to the local server with each request, used for that provider call only, and not logged or stored by the server.
 - **Remember key:** when turned on, stores the full LLM settings, including the key, in the browser's `localStorage`, where any script on the page can read it. Leave it off on shared devices. Turning it off and saving removes the stored settings.
-- **Request checks:** the server route accepts only same-origin `localhost` requests with a JSON body of 4 MiB or less.
+- **Request checks:** the server route accepts only same-origin requests from `localhost`, the Vercel deployment domains, or `APP_ALLOWED_HOSTS`, with a JSON body of 4 MiB or less. These checks block other websites from calling the API from a browser, but they do not stop direct HTTP clients. There is no sign-in or rate limiting.
 - **Outbound URLs:** Azure OpenAI and Custom URLs are checked against `LLM_ALLOWED_PROVIDER_ORIGINS`, and provider redirects are not followed.
 - **Data sent to the LLM:** the visual config is sent to the selected provider. Review your organization's data policy before converting sensitive reports.
 

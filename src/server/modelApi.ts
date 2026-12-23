@@ -14,12 +14,28 @@ function isMessage(value: unknown): value is llmChatMessage {
     && 'content' in value && typeof value.content === 'string';
 }
 
+// Vercel exposes its deployment domains at runtime; APP_ALLOWED_HOSTS adds custom domains.
+function getAllowedHosts() {
+  const { VERCEL_URL, VERCEL_BRANCH_URL, VERCEL_PROJECT_PRODUCTION_URL, APP_ALLOWED_HOSTS } = process.env;
+  return new Set([VERCEL_URL, VERCEL_BRANCH_URL, VERCEL_PROJECT_PRODUCTION_URL, ...(APP_ALLOWED_HOSTS?.split(',') ?? [])]
+    .map((host) => host?.trim().toLowerCase())
+    .filter(Boolean));
+}
+
+function originHost(origin: string) {
+  try {
+    return new URL(origin).host;
+  } catch {
+    return undefined;
+  }
+}
+
 export function validateModelRequest(request: Request) {
-  const host = request.headers.get('host') ?? '';
+  const host = request.headers.get('host')?.toLowerCase() ?? '';
   const origin = request.headers.get('origin');
-  if (!loopbackHost.test(host) || (origin && origin !== `http://${host}`)
+  if (!(loopbackHost.test(host) || getAllowedHosts().has(host)) || (origin && originHost(origin) !== host)
     || request.headers.get('sec-fetch-site') === 'cross-site') {
-    return fail(403, 'Only same-origin localhost requests are allowed.');
+    return fail(403, 'Only same-origin requests from an allowed host are accepted.');
   }
   if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
     return fail(415, 'Use application/json for model requests.');
