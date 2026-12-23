@@ -86,7 +86,6 @@
   "configNotObject": "The config must be a JSON object, or an array of JSON objects (one per visual).",
   "llmMissingSettings": "Complete the required LLM settings before continuing.",
   "llmInvalidUrl": "Fix the endpoint or base URL in Settings.",
-  "llmProviderOriginNotAllowed": "This provider URL is not approved by the server. Add its origin to the server's allowed provider list.",
   "llmUnauthorized": "The provider rejected the key.",
   "llmForbidden": "The key does not have permission for this model or resource.",
   "llmNotFound": "The model, deployment, or URL was not found.",

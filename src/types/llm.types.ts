@@ -32,7 +32,6 @@ export type llmErrorKind =
   | 'missingSettings'
   | 'defaultModelUnavailable'
   | 'invalidUrl'
-  | 'providerOriginNotAllowed'
   | 'unauthorized'
   | 'forbidden'
   | 'notFound'

@@ -79,7 +79,6 @@ export async function POST(request: Request) {
     return fail(400, 'Provide valid provider settings.');
   }
 
-  const customOrigin = settings.provider === 'azure-openai' || settings.provider === 'custom';
   const baseUrl = settings.provider === 'azure-openai' ? settings.endpoint
     : settings.provider === 'custom' ? settings.baseUrl
     : getLlmProvider(settings.provider).defaultBaseUrl;
@@ -87,11 +86,6 @@ export async function POST(request: Request) {
     return fail(400, 'Provide a valid provider URL.');
   }
   const url = new URL(baseUrl.trim());
-  const allowedOrigins = process.env.LLM_ALLOWED_PROVIDER_ORIGINS?.split(',').map((origin) => origin.trim());
-  if (customOrigin && !allowedOrigins?.includes(url.origin)) {
-    return fail(403, 'The provider origin is not approved by the server.', { 'X-Provider-Origin-Not-Allowed': '1' });
-  }
-
   return forward(request, url, buildRequest(settings, url, messages));
 }
 

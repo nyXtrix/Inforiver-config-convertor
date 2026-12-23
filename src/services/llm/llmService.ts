@@ -26,7 +26,6 @@ const errorMessages: Record<llmErrorKind, string> = {
   missingSettings: strings.llmMissingSettings,
   defaultModelUnavailable: strings.defaultModelUnavailable,
   invalidUrl: strings.llmInvalidUrl,
-  providerOriginNotAllowed: strings.llmProviderOriginNotAllowed,
   unauthorized: strings.llmUnauthorized,
   forbidden: strings.llmForbidden,
   notFound: strings.llmNotFound,
@@ -109,9 +108,6 @@ async function sendChatCompletion(
   }
 
   if (!response.ok) {
-    if (response.headers.has('X-Provider-Origin-Not-Allowed')) {
-      throw createError('providerOriginNotAllowed', response.status);
-    }
     const kind = statusErrors[response.status]
       ?? (response.status >= 500 ? 'serverError' : 'requestRejected');
     throw createError(kind, response.status);

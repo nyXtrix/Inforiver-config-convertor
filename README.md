@@ -44,7 +44,6 @@ Settings are read from `.env` in the project root. The file is listed in `.gitig
 | --- | --- | --- |
 | `DEFAULT_MODEL_KEY` | For the Default provider | OpenRouter API key used by the Default provider. |
 | `DEFAULT_MODEL_ID` | For the Default provider | OpenRouter model ID used by the Default provider, for example `openai/gpt-4o-mini`. |
-| `LLM_ALLOWED_PROVIDER_ORIGINS` | For Azure OpenAI and Custom | Comma-separated list of exact origins the server may call, for example `https://my-resource.openai.azure.com,http://127.0.0.1:11434`. Include the scheme and any non-default port, without a path or trailing slash. |
 | `APP_ALLOWED_HOSTS` | For custom domains | Comma-separated hosts the app is served from, for example `converter.example.com`. Not needed for `localhost` or `*.vercel.app` domains. |
 
 Example:
@@ -52,7 +51,6 @@ Example:
 ```sh
 DEFAULT_MODEL_KEY=<your-openrouter-key>
 DEFAULT_MODEL_ID=<openrouter-model-id>
-LLM_ALLOWED_PROVIDER_ORIGINS=https://my-resource.openai.azure.com
 ```
 
 Do not prefix these variables with `NEXT_PUBLIC_`; that would include them in the browser bundle.
@@ -96,9 +94,9 @@ Every provider is called through the same server route, `POST /api/model`. The b
 | --- | --- | --- |
 | Default | None in the UI | Key and model come from `.env`. The browser sends only the provider name. |
 | OpenAI | API key, model | Uses the Chat Completions API. |
-| Azure OpenAI | Endpoint, deployment, API version, API key | The endpoint origin must be listed in `LLM_ALLOWED_PROVIDER_ORIGINS`. |
+| Azure OpenAI | Endpoint, deployment, API version, API key | Uses the deployment's Chat Completions endpoint. |
 | Hugging Face | API key, model | Model IDs can be searched from Settings or entered manually. |
-| Custom | Base URL, protocol, model, API key | OpenAI-compatible or Anthropic Messages API. The origin must be listed in `LLM_ALLOWED_PROVIDER_ORIGINS`. Local endpoints must be reachable from the Next.js server. |
+| Custom | Base URL, protocol, model, API key | Any OpenAI-compatible or Anthropic Messages API endpoint, for example Gemini at `https://generativelanguage.googleapis.com/v1beta/openai`. Local endpoints must be reachable from the Next.js server. |
 
 **Test connection** in Settings sends a short fixed prompt, not your config. The provider may charge for this request.
 
@@ -110,7 +108,7 @@ Provider requests time out after 180 seconds.
 - **Other provider keys:** sent to the local server with each request, used for that provider call only, and not logged or stored by the server.
 - **Remember key:** when turned on, stores the full LLM settings, including the key, in the browser's `localStorage`, where any script on the page can read it. Leave it off on shared devices. Turning it off and saving removes the stored settings.
 - **Request checks:** the server route accepts only same-origin requests from `localhost`, the Vercel deployment domains, or `APP_ALLOWED_HOSTS`, with a JSON body of 4 MiB or less. These checks block other websites from calling the API from a browser, but they do not stop direct HTTP clients. There is no sign-in or rate limiting.
-- **Outbound URLs:** Azure OpenAI and Custom URLs are checked against `LLM_ALLOWED_PROVIDER_ORIGINS`, and provider redirects are not followed.
+- **Outbound URLs:** Azure OpenAI and Custom accept any provider URL. URLs must use HTTPS (HTTP is allowed only for `localhost`), cannot contain credentials, and provider redirects are not followed.
 - **Data sent to the LLM:** the visual config is sent to the selected provider. Review your organization's data policy before converting sensitive reports.
 
 ## Customizing the conversion
@@ -124,7 +122,6 @@ The config is validated and minified before conversion, but its values are not c
 | Message | Fix |
 | --- | --- |
 | The default provider is unavailable | Set `DEFAULT_MODEL_KEY` and `DEFAULT_MODEL_ID` in `.env`, check that the key is valid, and restart the server. |
-| The provider origin is not approved | Add the provider's origin to `LLM_ALLOWED_PROVIDER_ORIGINS` and restart the server. |
 | This PBIX uses the legacy report format | In Power BI Desktop, turn on the enhanced report format (PBIR), save the file, and try again. |
 | Port 5178 is already in use | Stop the other process, or change the port in the `package.json` scripts. |
 
