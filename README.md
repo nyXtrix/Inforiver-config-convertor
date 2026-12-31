@@ -1,15 +1,16 @@
 # Inforiver Config Converter
 
-Converts Inforiver Analytics+ visual configurations into readable Markdown briefs that can be used to recreate the visual in Plan. The conversion is done by a large language model (LLM) guided by a Markdown skill file.
+Converts Inforiver Matrix and Charts configurations into readable Markdown briefs that can be used to recreate the visual in Plan. The conversion is done by a large language model (LLM) guided by Markdown skill files.
 
-Built with Next.js 16 (App Router), React 19, TypeScript, and Fluent UI v9.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and shadcn/ui components (Radix UI).
 
 > **Public deployment:** The app has no sign-in or rate limiting. When `DEFAULT_MODEL_KEY` is set on a hosted deployment, anyone who can open the app can use that key through the Default provider. Use a free model or a key with a spending limit.
 
 ## Features
 
-- **Input:** paste a visual config, browse for a file, or drag and drop a `.json` or `.pbix` file.
-- **PBIX import:** finds every Inforiver Analytics+ visual across all report pages and groups the briefs by page. The PBIX must use the enhanced report format (PBIR).
+- **Input:** paste a visual config, browse for a file, or drag and drop a `.json` or `.pbix` file. After an import, choose the visuals or remove the file before you type another config. The config is read-only while Markdown is generating. Press Cmd+F or Ctrl+F in the editor to search the config, or to replace text in it.
+- **Choose visuals:** when a file has more than one visual, a dialog lists them by page so you can convert only the pages or visuals you need. Visuals that are not supported yet are counted but cannot be selected.
+- **PBIX import:** finds every visual that has data fields (built-in or custom) across all report pages; text boxes, shapes, images, and buttons are skipped. Formatting expressions are converted to plain values, and the briefs are grouped by page. The PBIX must use the enhanced report format (PBIR).
 - **Multiple visuals:** a JSON array of visual configs is converted one visual at a time, with progress shown.
 - **Output:** Markdown preview with copy and download.
 - **LLM providers:** Default (server-configured), OpenAI, Azure OpenAI, Hugging Face, and Custom (OpenAI-compatible or Anthropic Messages API).
@@ -64,7 +65,7 @@ Do not prefix these variables with `NEXT_PUBLIC_`; that would include them in th
 | `yarn build` | Type-checks and creates the optimized production build in `.next/`. |
 | `yarn start` | Serves the production build on `127.0.0.1:5178`. Run `yarn build` first. |
 
-All scripts use the webpack builder (`--webpack`), which the Markdown skill loader requires.
+All scripts use the webpack builder (`--webpack`), which the Markdown skill import (`.md` as raw text) requires.
 
 ## Running a production build
 
@@ -100,7 +101,7 @@ Every provider is called through the same server route, `POST /api/model`. The b
 
 **Test connection** in Settings sends a short fixed prompt, not your config. The provider may charge for this request.
 
-Provider requests time out after 180 seconds.
+Provider requests time out after 500 seconds.
 
 ## Security and data handling
 
@@ -113,9 +114,26 @@ Provider requests time out after 180 seconds.
 
 ## Customizing the conversion
 
-The LLM instructions live in `src/skills/config-to-markdown/SKILL.md`. Any `.md` file in its `references/` folder is loaded along with the skill. Rebuild after changing these files.
+The conversion rules live in `src/server/skills/config-to-markdown`, which contains only Markdown:
 
-The config is validated and minified before conversion, but its values are not changed.
+- `SKILL.md` tells the model how to identify the visual and which specialist skill to follow.
+- `references/` has one specialist skill per visual family: Inforiver Matrix and Inforiver Charts.
+
+All skill files are sent together as the system prompt, and each visual is one model request. The
+model picks the specialist and writes the whole brief, so review the result for large configurations.
+Visuals that match no specialist are skipped with a notice, but they still use one short request.
+
+To support another visual family, add its Markdown reference, add a row to the table in `SKILL.md`,
+and add the file to `skillPrompt` in `src/server/modelProvider.ts`.
+
+The config is validated and cleaned before conversion: switched-off features, values behind a
+disabled toggle, small-multiple and variance options when nothing bound uses them, empty values,
+canvas sizes/positions, runtime/toolbar/export state, settings for other chart types, and per-field
+copies of default settings are removed. Conditional formatting rules based on unbound measures are
+reduced to their names. Saved row order is retained even when interactive row reordering is
+disabled, and the names and emails of people who created or changed items are removed. IDs in
+formulas are replaced with row and column names. Cell formats saved as numeric codes are not sent.
+The rest is sent as a compact YAML-like outline.
 
 ## Troubleshooting
 
@@ -129,24 +147,28 @@ The config is validated and minified before conversion, but its values are not c
 
 ```text
 src/
-├── app/                      Next.js layout, page, and the /api/model route
-├── server/                   Server-only helpers: request validation and Default model config
-├── App.tsx                   Browser-only converter UI
-├── components/
-│   ├── layout/               App shell and header
-│   └── shared/               Workspace panel shared by the editor and preview
+├── App.tsx                     Main screen, theme, and settings
+├── app/                        Next.js layout, page, and the /api/model route
 ├── features/
-│   ├── config-converter/     Converter screen, JSON editor, Markdown preview
-│   ├── onboarding/           Quick start guide
-│   └── settings/             Provider settings and connection test
-├── services/
-│   ├── config/               JSON validation, minification, and brief merging
-│   ├── llm/                  Provider definitions and the browser API client
-│   └── pbix/                 PBIX visual extraction
-├── skills/config-to-markdown/  LLM instructions and references
-├── hooks/                    Conversion state and generation flow
-├── lib/utils/                Optional browser settings storage
-├── styles/                   Style modules
-├── types/                    Shared TypeScript types
-└── constant/                 UI strings
+│   ├── config-converter/       Converter screen
+│   │   └── components/         JSON editor, visual picker, Markdown preview
+│   ├── onboarding/             Quick start guide
+│   └── settings/               Provider and theme settings
+├── components/
+│   ├── layout/                 App header and page layout
+│   └── ui/                     Reusable UI parts
+├── hooks/                      Conversion state and progress
+├── services/                   Calls to /api/model
+├── utils/
+│   ├── config.ts               Prepares the config for the model, describes visuals, joins briefs
+│   ├── cleanConfig.ts          Removes settings that do not change the visual
+│   ├── readVisualFile.ts       Reads .json and .pbix files
+│   ├── json.ts                 Small JSON helpers used by most files
+│   ├── providerSettings.ts     Checks provider settings
+│   └── storage.ts              Saves settings and the tour state in the browser
+├── server/                     Server-only code: request checks, prompt, provider requests
+│   └── skills/                 Instructions for the model, in Markdown
+├── types/                      TypeScript types
+├── constant/                   UI text and provider list
+└── styles/                     Theme colors, JSON editor and Markdown CSS
 ```

@@ -1,36 +1,30 @@
 import { useState } from 'react';
-import { useMarkdownGeneration } from '../../hooks/useMarkdownGeneration';
-import { useConfigConverterStyles } from '../../styles/ConfigConverter.styles';
-import type { ConfigConverterProps } from '../../types/utils.types';
-import { ConfigJsonEditor } from './ConfigJsonEditor';
-import { ConfigMarkdownPreview } from './ConfigMarkdownPreview';
+import { useMarkdownGeneration } from '@/hooks/useMarkdownGeneration';
+import type { ConfigConverterProps } from '@/types/component.types';
+import { ConfigJsonEditor } from './components/ConfigJsonEditor';
+import { ConfigMarkdownPreview } from './components/ConfigMarkdownPreview';
 
-export function ConfigConverter({ colorScheme, llmSettings }: ConfigConverterProps) {
-  const styles = useConfigConverterStyles();
-  const [inputVersion, setInputVersion] = useState(0);
-  const generation = useMarkdownGeneration(llmSettings);
+export function ConfigConverter({ colorScheme, providerSettings }: ConfigConverterProps) {
+  const [editorId, setEditorId] = useState(0);
+  const { markdown, isGenerating, progress, error, generate, cancel, reset } = useMarkdownGeneration(providerSettings);
 
-  function reset() {
-    generation.reset();
-    setInputVersion((version) => version + 1);
+  function resetAll() {
+    reset();
+    // New key resets the editor
+    setEditorId((id) => id + 1);
   }
 
   return (
-    <div className={styles.panes}>
+    <div className="grid grid-cols-1 gap-4 min-[900px]:h-[clamp(440px,calc(100dvh-144px),900px)] min-[900px]:grid-cols-2">
       <ConfigJsonEditor
-        key={inputVersion}
+        key={editorId}
         colorScheme={colorScheme}
-        isGenerating={generation.isGenerating}
-        onConvert={(source) => { void generation.generate(source); }}
-        onCancel={generation.cancel}
-        onReset={reset}
+        isGenerating={isGenerating}
+        onConvert={(jsonText) => { void generate(jsonText); }}
+        onCancel={cancel}
+        onReset={resetAll}
       />
-      <ConfigMarkdownPreview
-        markdown={generation.markdown}
-        isGenerating={generation.isGenerating}
-        progress={generation.progress}
-        error={generation.error}
-      />
+      <ConfigMarkdownPreview markdown={markdown} isGenerating={isGenerating} progress={progress} error={error} />
     </div>
   );
 }

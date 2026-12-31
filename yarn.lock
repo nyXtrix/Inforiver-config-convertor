@@ -5,7 +5,14 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"@babel/runtime@npm:^7.1.2, @babel/runtime@npm:^7.18.6":
+"@alloc/quick-lru@npm:^5.2.0":
+  version: 5.3.0
+  resolution: "@alloc/quick-lru@npm:5.3.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40alloc%2Fquick-lru%2F-%2Fquick-lru-5.3.0.tgz"
+  checksum: 10c0/de92309b58674d17e627e43b73db9744a7f47d1987f1e3995ed0b3bb218b25df61940cc311a3c83429bc482e140f3d90851725cac5250222f9a9a5e5ec8a4343
+  languageName: node
+  linkType: hard
+
+"@babel/runtime@npm:^7.18.6":
   version: 7.29.19
   resolution: "@babel/runtime@npm:7.29.19::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40babel%2Fruntime%2F-%2Fruntime-7.29.19.tgz"
   checksum: 10c0/c14c0706ebb0fc3047cd82ae1a1c3084d4e9a19af5df7fb7fd3d94db3382feb6f466dc13de4bfea5aa39603faabefd694ef55cb1478078ad319612ccf89fb527
@@ -72,7 +79,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@codemirror/search@npm:^6.0.0":
+"@codemirror/search@npm:^6.0.0, @codemirror/search@npm:^6.7.3":
   version: 6.7.3
   resolution: "@codemirror/search@npm:6.7.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40codemirror%2Fsearch%2F-%2Fsearch-6.7.3.tgz"
   dependencies:
@@ -123,6 +130,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@emnapi/core@npm:^1.11.3":
+  version: 1.11.3
+  resolution: "@emnapi/core@npm:1.11.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40emnapi%2Fcore%2F-%2Fcore-1.11.3.tgz"
+  dependencies:
+    "@emnapi/wasi-threads": "npm:1.2.3"
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/4ca08d349a82d5d2887ccc9e12df630877b0412ddcd59b9faee61e3c3947ccead27a18257a18bfe17abdf2b0709857808ad75d423ac49edd50c32fb140a7ed6e
+  languageName: node
+  linkType: hard
+
 "@emnapi/runtime@npm:^1.11.3":
   version: 1.11.3
   resolution: "@emnapi/runtime@npm:1.11.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40emnapi%2Fruntime%2F-%2Fruntime-1.11.3.tgz"
@@ -132,1626 +149,50 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emotion/hash@npm:^0.9.0":
-  version: 0.9.2
-  resolution: "@emotion/hash@npm:0.9.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40emotion%2Fhash%2F-%2Fhash-0.9.2.tgz"
-  checksum: 10c0/0dc254561a3cc0a06a10bbce7f6a997883fd240c8c1928b93713f803a2e9153a257a488537012efe89dbe1246f2abfe2add62cdb3471a13d67137fcb808e81c2
-  languageName: node
-  linkType: hard
-
-"@floating-ui/core@npm:^1.8.0":
-  version: 1.8.0
-  resolution: "@floating-ui/core@npm:1.8.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Fcore%2F-%2Fcore-1.8.0.tgz"
-  dependencies:
-    "@floating-ui/utils": "npm:^0.2.12"
-  checksum: 10c0/cece958f6fab0f8cd7740cd57988c4f8bc5356dca39dd4c093433d44c91952c3a02c7a54d93d7ed6c078b6544d531a29f66621d2839c8bfbb4467dca6aed7df0
-  languageName: node
-  linkType: hard
-
-"@floating-ui/devtools@npm:^0.2.3":
-  version: 0.2.3
-  resolution: "@floating-ui/devtools@npm:0.2.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Fdevtools%2F-%2Fdevtools-0.2.3.tgz"
-  peerDependencies:
-    "@floating-ui/dom": ^1.0.0
-  checksum: 10c0/f4e1c830e1806ac4d20e02d3bc06255c24858a52c1b96516fc2d145c0ab8f016910667246be2b14bc63dab8e9c12bea46bc4757bf0c24416c612541f5822f7e5
-  languageName: node
-  linkType: hard
-
-"@floating-ui/dom@npm:^1.6.12":
-  version: 1.8.0
-  resolution: "@floating-ui/dom@npm:1.8.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Fdom%2F-%2Fdom-1.8.0.tgz"
-  dependencies:
-    "@floating-ui/core": "npm:^1.8.0"
-    "@floating-ui/utils": "npm:^0.2.12"
-  checksum: 10c0/c32b2de7a596b69cfffa909c7028825e14f6319be1b45da529f8943c89fe16b75a49c214e800c87ded3f172353d3b99163d50072f11410488e756961b7b629cc
-  languageName: node
-  linkType: hard
-
-"@floating-ui/utils@npm:^0.2.12":
-  version: 0.2.12
-  resolution: "@floating-ui/utils@npm:0.2.12::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Futils%2F-%2Futils-0.2.12.tgz"
-  checksum: 10c0/bb910b90d56991a62011afaf5f8e0c4b7fb6dab69403f4dd17fbd6eb25560b28d533dff9791f270b4f459852e9006a1077b5d73cbedb5e34d9424afc6a828314
-  languageName: node
-  linkType: hard
-
-"@fluentui/keyboard-keys@npm:^9.0.10":
-  version: 9.0.10
-  resolution: "@fluentui/keyboard-keys@npm:9.0.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Fkeyboard-keys%2F-%2Fkeyboard-keys-9.0.10.tgz"
-  dependencies:
-    "@swc/helpers": "npm:^0.5.1"
-  checksum: 10c0/1c92bf72fe2436056b9f931776e26722b79f44b7f68e76280f9c7450c063d72a9907dd0e3df471de897051c5e654120349092656d1c6463550d7366e89b3b1be
-  languageName: node
-  linkType: hard
-
-"@fluentui/priority-overflow@npm:^9.4.4":
-  version: 9.4.4
-  resolution: "@fluentui/priority-overflow@npm:9.4.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Fpriority-overflow%2F-%2Fpriority-overflow-9.4.4.tgz"
-  dependencies:
-    "@swc/helpers": "npm:^0.5.1"
-  checksum: 10c0/7291901c7c45e982f4374487b8f5a86f08efa2a5c37778d1fbd1b8a2e1fb71432891b3b457d23b503247319372f47f607d46d041522631e2ebd38e0d5be311db
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-accordion@npm:^9.12.6":
-  version: 9.12.6
-  resolution: "@fluentui/react-accordion@npm:9.12.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-accordion%2F-%2Freact-accordion-9.12.6.tgz"
-  dependencies:
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/31f2268e117b9bf2798dcffb1937ee51e2a5e4a0f41c989648b905c437321c9bb5cbadd22e20ba70d393d5934a5dacbe980a18dd4a2e86162412df9e299cd10b
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-alert@npm:9.0.2-beta.1":
-  version: 9.0.2-beta.1
-  resolution: "@fluentui/react-alert@npm:9.0.2-beta.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-alert%2F-%2Freact-alert-9.0.2-beta.1.tgz"
-  dependencies:
-    "@fluentui/react-avatar": "npm:^9.11.7"
-    "@fluentui/react-button": "npm:^9.11.1"
-    "@fluentui/react-icons": "npm:^2.0.239"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.6"
-    "@fluentui/react-tabster": "npm:^9.26.18"
-    "@fluentui/react-theme": "npm:^9.2.2"
-    "@fluentui/react-utilities": "npm:^9.26.7"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/2a62836cad1a95ee39309d62fe335437ff9ffefd049acf7b96329cd0034763d851a067d7dce8533f67850fd4088676ca0f0fa23e45deb126a638d40552ff9920
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-aria@npm:^9.17.17":
-  version: 9.17.17
-  resolution: "@fluentui/react-aria@npm:9.17.17::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-aria%2F-%2Freact-aria-9.17.17.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/74261da63330b204e62cb62bf0e759a34e9880e9a79f6ae0a177e165cc990d823279497cbaf3d61ce47e1cfe2e8a2f4d8da9bbaf2929deccfd40319383daab09
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-avatar@npm:^9.11.11, @fluentui/react-avatar@npm:^9.11.7":
-  version: 9.11.11
-  resolution: "@fluentui/react-avatar@npm:9.11.11::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-avatar%2F-%2Freact-avatar-9.11.11.tgz"
-  dependencies:
-    "@fluentui/react-badge": "npm:^9.5.9"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-popover": "npm:^9.14.11"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-tooltip": "npm:^9.10.9"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/fa2e96651fb4f6ee93a7faba2dd52c7a33698692f5f7a0b619b40fa003f2965e79373fb49d45e0b1681fe94daf1701c63eb5d038e7c97249e3129ab2646ac3e6
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-badge@npm:^9.5.9":
-  version: 9.5.9
-  resolution: "@fluentui/react-badge@npm:9.5.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-badge%2F-%2Freact-badge-9.5.9.tgz"
-  dependencies:
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/2bc6c5ceaa3d8cdc9bac9ad04e71995114d2c4ede8fa405a964b80da6b91bf75dcf1a8d79aed7b198508e2c84aad67a37684afae1b367b2bb2f5e6075e87d150
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-breadcrumb@npm:^9.4.9":
-  version: 9.4.9
-  resolution: "@fluentui/react-breadcrumb@npm:9.4.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-breadcrumb%2F-%2Freact-breadcrumb-9.4.9.tgz"
-  dependencies:
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/7ea22cf08dc4d1938c6f73b4ef57b8855f43477906a1cbc24a4cc6eb86d103b3bb30819fc34294c71ba7ea1677a1d54bcc8437b65a16185a7cb8cdb72288f358
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-button@npm:^9.11.1, @fluentui/react-button@npm:^9.11.4":
-  version: 9.11.4
-  resolution: "@fluentui/react-button@npm:9.11.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-button%2F-%2Freact-button-9.11.4.tgz"
-  dependencies:
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/21b137a8f3c55fa93c78e1f8fafb37091e9f5118cf7ad2b2651a24ed034fbd66881744b06d3a8bf5c24cb665db40dc723375ceb2b03cb200e269b818839ef579
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-card@npm:^9.7.5":
-  version: 9.7.5
-  resolution: "@fluentui/react-card@npm:9.7.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-card%2F-%2Freact-card-9.7.5.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-text": "npm:^9.6.22"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/8efc69e0f6959fd8a9fef1687f819a833b48ef83f55cc31f6cb12752147d6f4cb79662d1ba03685fd00b1639f2beb6362819abe19b5bd39402d3a77a88b8b564
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-carousel@npm:^9.9.17":
-  version: 9.9.17
-  resolution: "@fluentui/react-carousel@npm:9.9.17::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-carousel%2F-%2Freact-carousel-9.9.17.tgz"
-  dependencies:
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-tooltip": "npm:^9.10.9"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-    embla-carousel: "npm:^8.5.1"
-    embla-carousel-autoplay: "npm:^8.5.1"
-    embla-carousel-fade: "npm:^8.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/fe413099b4620f6570b872b14f684d8d7acedb64d2e5ea528b5440d17daa78d07afccc7698533aa4d65cfad3451bbfbb194e0b3534361d7f6fd259478f87d833
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-checkbox@npm:^9.6.7":
-  version: 9.6.7
-  resolution: "@fluentui/react-checkbox@npm:9.6.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-checkbox%2F-%2Freact-checkbox-9.6.7.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-label": "npm:^9.4.7"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/0b2645f4899bb7558976b79985b0975be104520b1fad7b727980631b2ec7ada521f0272c9eeb03b987f38bc196916bac9485f222f70dc0773d2d7c3deaf283e2
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-color-picker@npm:^9.3.4":
-  version: 9.3.4
-  resolution: "@fluentui/react-color-picker@npm:9.3.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-color-picker%2F-%2Freact-color-picker-9.3.4.tgz"
-  dependencies:
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/8b4e782d6d1ee6dd0a3c5b498fe684193661dccad4b7d44e1dffa4db7862ee76dd6a8aa3c65764b1c27cf361419bd1e9efacc65e24fca05b674c378a00223268
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-combobox@npm:^9.17.10":
-  version: 9.17.10
-  resolution: "@fluentui/react-combobox@npm:9.17.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-combobox%2F-%2Freact-combobox-9.17.10.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-positioning": "npm:^9.23.5"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-    react-dom: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/58743e15926e02d7f4335b6a91d2ea26d99beb6e34d1d2eeb90b18b9a81066bc2d18d9e06dcbff9833c5cb5c7f136d721a975d6d0f59064a3ef8830baf0a728e
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-components@npm:^9.68.0":
-  version: 9.75.3
-  resolution: "@fluentui/react-components@npm:9.75.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-components%2F-%2Freact-components-9.75.3.tgz"
-  dependencies:
-    "@fluentui/react-accordion": "npm:^9.12.6"
-    "@fluentui/react-alert": "npm:9.0.2-beta.1"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-avatar": "npm:^9.11.11"
-    "@fluentui/react-badge": "npm:^9.5.9"
-    "@fluentui/react-breadcrumb": "npm:^9.4.9"
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-card": "npm:^9.7.5"
-    "@fluentui/react-carousel": "npm:^9.9.17"
-    "@fluentui/react-checkbox": "npm:^9.6.7"
-    "@fluentui/react-color-picker": "npm:^9.3.4"
-    "@fluentui/react-combobox": "npm:^9.17.10"
-    "@fluentui/react-dialog": "npm:^9.18.7"
-    "@fluentui/react-divider": "npm:^9.7.7"
-    "@fluentui/react-drawer": "npm:^9.13.6"
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-image": "npm:^9.4.7"
-    "@fluentui/react-infobutton": "npm:9.0.1-beta.1"
-    "@fluentui/react-infolabel": "npm:^9.4.29"
-    "@fluentui/react-input": "npm:^9.8.10"
-    "@fluentui/react-label": "npm:^9.4.7"
-    "@fluentui/react-link": "npm:^9.8.7"
-    "@fluentui/react-list": "npm:^9.7.1"
-    "@fluentui/react-menu": "npm:^9.25.10"
-    "@fluentui/react-message-bar": "npm:^9.7.10"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-nav": "npm:^9.4.11"
-    "@fluentui/react-overflow": "npm:^9.9.6"
-    "@fluentui/react-persona": "npm:^9.7.13"
-    "@fluentui/react-popover": "npm:^9.14.11"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-positioning": "npm:^9.23.5"
-    "@fluentui/react-progress": "npm:^9.5.8"
-    "@fluentui/react-provider": "npm:^9.22.24"
-    "@fluentui/react-radio": "npm:^9.6.8"
-    "@fluentui/react-rating": "npm:^9.4.9"
-    "@fluentui/react-search": "npm:^9.4.10"
-    "@fluentui/react-select": "npm:^9.5.9"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-skeleton": "npm:^9.7.8"
-    "@fluentui/react-slider": "npm:^9.6.9"
-    "@fluentui/react-spinbutton": "npm:^9.6.9"
-    "@fluentui/react-spinner": "npm:^9.8.8"
-    "@fluentui/react-swatch-picker": "npm:^9.6.4"
-    "@fluentui/react-switch": "npm:^9.7.8"
-    "@fluentui/react-table": "npm:^9.20.0"
-    "@fluentui/react-tabs": "npm:^9.12.7"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-tag-picker": "npm:^9.11.0"
-    "@fluentui/react-tags": "npm:^9.9.10"
-    "@fluentui/react-teaching-popover": "npm:^9.7.10"
-    "@fluentui/react-text": "npm:^9.6.22"
-    "@fluentui/react-textarea": "npm:^9.7.9"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-toast": "npm:^9.8.6"
-    "@fluentui/react-toolbar": "npm:^9.8.8"
-    "@fluentui/react-tooltip": "npm:^9.10.9"
-    "@fluentui/react-tree": "npm:^9.17.2"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@fluentui/react-virtualizer": "npm:9.0.0-alpha.116"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/b27438288ec52f53deeb4df751f0644cb1de2bb5295722f8d3ae27b31d998fff5f29c2dbd10e2388af75436f02d63d0d621c3da9d311feaac8424cf13a3de69d
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-context-selector@npm:^9.2.22":
-  version: 9.2.22
-  resolution: "@fluentui/react-context-selector@npm:9.2.22::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-context-selector%2F-%2Freact-context-selector-9.2.22.tgz"
-  dependencies:
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-    scheduler: ">=0.19.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/fa38fcadea0ae41ce8827e166a60799d1232f68a22bd8b68b769fa0bf1f06f602e7c46a1c0beb59b75cb17cfb55b2b9ecc1190bdf033df7a8479f382b3c1042d
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-dialog@npm:^9.18.7":
-  version: 9.18.7
-  resolution: "@fluentui/react-dialog@npm:9.18.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-dialog%2F-%2Freact-dialog-9.18.7.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/0a3b1898b63cb0b2286b2e2ad0dd873bafbcab30f7660557168a482b78147f8273da1d9325614bc62adfa95d70230140e433d5a3f2c571633ea2769357360095
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-divider@npm:^9.7.7":
-  version: 9.7.7
-  resolution: "@fluentui/react-divider@npm:9.7.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-divider%2F-%2Freact-divider-9.7.7.tgz"
-  dependencies:
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/88c734fce52b52f337fad28c31e4fe9ecf01934a3904e931119cfbbf9cc70585f40eddb1477128017ef5257f7a93b8f20a9405a01d23a75af1d9a4c827b711a3
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-drawer@npm:^9.13.6":
-  version: 9.13.6
-  resolution: "@fluentui/react-drawer@npm:9.13.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-drawer%2F-%2Freact-drawer-9.13.6.tgz"
-  dependencies:
-    "@fluentui/react-dialog": "npm:^9.18.7"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/50e514a4641c6948ff86fd94c590064824dfede1b99a4dbcd334b6c976a41b9943a54653828f30025a303d25c7b77a41e30b13b4632a1ab4f7160ebaead5557c
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-field@npm:^9.5.7":
-  version: 9.5.7
-  resolution: "@fluentui/react-field@npm:9.5.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-field%2F-%2Freact-field-9.5.7.tgz"
-  dependencies:
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-label": "npm:^9.4.7"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/ba79dce76ba5a4c3a3bde90e8c54d24f7c77220d3bf8fdcf39167642865f47e7551ea95e1fd56b2e950e5ad63429b7394c8fcb98024dc9b587e35b365554d769
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-icons@npm:^2.0.0, @fluentui/react-icons@npm:^2.0.237, @fluentui/react-icons@npm:^2.0.239, @fluentui/react-icons@npm:^2.0.245":
-  version: 2.0.348
-  resolution: "@fluentui/react-icons@npm:2.0.348::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-icons%2F-%2Freact-icons-2.0.348.tgz"
-  dependencies:
-    "@griffel/react": "npm:^1.6.1"
-    tslib: "npm:^2.1.0"
-  peerDependencies:
-    react: ">=16.8.0 <20.0.0"
-  checksum: 10c0/b2ec19b4fc682d9db815a8b48c084a3c93ab69859eb22b9a7db1a71253726e8d8984bfdbe275067ca0592488aaa8e37c1dbadd5a9c67da193236f98b251d5a96
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-image@npm:^9.4.7":
-  version: 9.4.7
-  resolution: "@fluentui/react-image@npm:9.4.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-image%2F-%2Freact-image-9.4.7.tgz"
-  dependencies:
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/58f91bf5f4d8d9797ee4336ca378965eb88d84859c18fd17a7c041f2f787975707d28162c0589f37bb101b2958bfbda2bb0f59818e7a5744db7ecedd443b8945
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-infobutton@npm:9.0.1-beta.1":
-  version: 9.0.1-beta.1
-  resolution: "@fluentui/react-infobutton@npm:9.0.1-beta.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-infobutton%2F-%2Freact-infobutton-9.0.1-beta.1.tgz"
-  dependencies:
-    "@fluentui/react-icons": "npm:^2.0.237"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.6"
-    "@fluentui/react-label": "npm:^9.4.5"
-    "@fluentui/react-popover": "npm:^9.14.8"
-    "@fluentui/react-tabster": "npm:^9.26.18"
-    "@fluentui/react-theme": "npm:^9.2.2"
-    "@fluentui/react-utilities": "npm:^9.26.7"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/adf6e593cbba1c3d14d3dbc3de7eba05463277f27e0996ce6ab08751b9de8479e951e2bcdfe3632800df7ebf4e3751ed403d6e09c857d892c4fdf9e2e1e38381
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-infolabel@npm:^9.4.29":
-  version: 9.4.29
-  resolution: "@fluentui/react-infolabel@npm:9.4.29::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-infolabel%2F-%2Freact-infolabel-9.4.29.tgz"
-  dependencies:
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-label": "npm:^9.4.7"
-    "@fluentui/react-popover": "npm:^9.14.11"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/4dafca5dde4d641027640204acf993c5901d80d254205677cdaab11c978f87082f3cade077c2fdb5268c3d04a3a98f3218b7a5e9a3484d71d55516d56e9b6240
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-input@npm:^9.8.10":
-  version: 9.8.10
-  resolution: "@fluentui/react-input@npm:9.8.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-input%2F-%2Freact-input-9.8.10.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/e2ab384ca8a4237535a02b9722c6ceef3c77135e2baef41ee30e81847e0fa9ea749254e85493bc627df47739864269a47a69d7b356cf9c0d9356b40e95f7bc80
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-jsx-runtime@npm:^9.4.6, @fluentui/react-jsx-runtime@npm:^9.4.8":
-  version: 9.4.8
-  resolution: "@fluentui/react-jsx-runtime@npm:9.4.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-jsx-runtime%2F-%2Freact-jsx-runtime-9.4.8.tgz"
-  dependencies:
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/628d61c3c5396e149b9b338a56a1fe13b8931cc4e97487da1824fd9d529d9f7bdf8befe793d40ab30e4a6ea8eb250899ed823b0f2ff52e57619b1bcbee152fd0
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-label@npm:^9.4.5, @fluentui/react-label@npm:^9.4.7":
-  version: 9.4.7
-  resolution: "@fluentui/react-label@npm:9.4.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-label%2F-%2Freact-label-9.4.7.tgz"
-  dependencies:
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/edb8b973a9b2182ffd3781dedf3f0cfbf12e6f121e3bd4d803e8da1b07b387ede7a91418bfae5575f2362e3db74c04f28ce60ce3cbae14b075d107fb083cc07b
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-link@npm:^9.8.7":
-  version: 9.8.7
-  resolution: "@fluentui/react-link@npm:9.8.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-link%2F-%2Freact-link-9.8.7.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/44467877e13b8a520ae74e608d459c38411aa1042ce55f43a99aea25a6a6bd4cf486208dbc8b9c6e9163365ce6c0578c8d023f13816c42f55c55ccbf2db36362
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-list@npm:^9.7.1":
-  version: 9.7.1
-  resolution: "@fluentui/react-list@npm:9.7.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-list%2F-%2Freact-list-9.7.1.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-checkbox": "npm:^9.6.7"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/03a1a7ed51891ba4072e87dbace7b442fbd0c0df2e07b6eab8b014add0786dba7fa5aee461d823bfc606ee77394e79ffcb14344c8bfce36503c15ae4ac36ba58
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-menu@npm:^9.25.10":
-  version: 9.25.10
-  resolution: "@fluentui/react-menu@npm:9.25.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-menu%2F-%2Freact-menu-9.25.10.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-positioning": "npm:^9.23.5"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/262fbd11dbdabd2a8a0ecd6a63fc3792b62906371fbb02aa297e54cae514c36c6266d88f112fac3925ffeb58184f6edb1dcc0a5fe332ed606ad571f60799461d
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-message-bar@npm:^9.7.10":
-  version: 9.7.10
-  resolution: "@fluentui/react-message-bar@npm:9.7.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-message-bar%2F-%2Freact-message-bar-9.7.10.tgz"
-  dependencies:
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-link": "npm:^9.8.7"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/19e237437a491345ee4cce282895ab3e6a5e6e0fdd260a8140706a05cdcb91cb37b8f1b62c142c9e9a1826c379cf0e08bd998139dd6eee9e457a89f444809c1a
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-motion-components-preview@npm:^0.15.11":
-  version: 0.15.11
-  resolution: "@fluentui/react-motion-components-preview@npm:0.15.11::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-motion-components-preview%2F-%2Freact-motion-components-preview-0.15.11.tgz"
-  dependencies:
-    "@fluentui/react-motion": "npm:*"
-    "@fluentui/react-utilities": "npm:*"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/746c58d4230c34365aed7039c88d73c53dfc1054cbba14c3f7221085d6b355c168aebd28a362fab4a1fac403e7cd4984caa8528cefd565bbdc423195f304b7e7
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-motion@npm:*, @fluentui/react-motion@npm:^9.16.6":
-  version: 9.16.6
-  resolution: "@fluentui/react-motion@npm:9.16.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-motion%2F-%2Freact-motion-9.16.6.tgz"
-  dependencies:
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/58717469a6e0352932d72cfcb7e2cf71b6fd1aac52ac480f01e9b11d34dff87cbc0bab3805e6150b4f664e931a0e5585491ad5cc12ba64f096b5584ce6f52d82
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-nav@npm:^9.4.11":
-  version: 9.4.11
-  resolution: "@fluentui/react-nav@npm:9.4.11::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-nav%2F-%2Freact-nav-9.4.11.tgz"
-  dependencies:
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-divider": "npm:^9.7.7"
-    "@fluentui/react-drawer": "npm:^9.13.6"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-tooltip": "npm:^9.10.9"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/b95d0a2ca7c66eba32ec2dfea8f6a09fce265410a32ea3615e6f791b1d4425222817fdffb3e58a37a9ac000b149c2923d3a1189333d9ff6b9c3ad4689d26e72c
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-overflow@npm:^9.9.6":
-  version: 9.9.6
-  resolution: "@fluentui/react-overflow@npm:9.9.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-overflow%2F-%2Freact-overflow-9.9.6.tgz"
-  dependencies:
-    "@fluentui/priority-overflow": "npm:^9.4.4"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/e603a484e8078b6e343345a040411492a5f7065ffc89f646b77e6526f9280ff2130ad7e98a5815dd93d6604c4bc320d20eda44d8d6f06c184d7dfec30c66a49c
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-persona@npm:^9.7.13":
-  version: 9.7.13
-  resolution: "@fluentui/react-persona@npm:9.7.13::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-persona%2F-%2Freact-persona-9.7.13.tgz"
-  dependencies:
-    "@fluentui/react-avatar": "npm:^9.11.11"
-    "@fluentui/react-badge": "npm:^9.5.9"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/ce9f7187b453249a48b62946fb4fc90b4a340d5a289283042aa32d6226b0d754932d4847b86d9a23f5bdc4e8289e946d97b522647a61db07a90f213991ba5951
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-popover@npm:^9.14.11, @fluentui/react-popover@npm:^9.14.8":
-  version: 9.14.11
-  resolution: "@fluentui/react-popover@npm:9.14.11::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-popover%2F-%2Freact-popover-9.14.11.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-positioning": "npm:^9.23.5"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/805be82b7569d4ecb22565a70ee07e4a3cbad9218fadd27108044f4b4ee29520e65d8a0c7b36e1160ba82abfc88f53f364086f22ced371a0a91aa0d4975e12df
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-portal@npm:^9.8.18":
-  version: 9.8.18
-  resolution: "@fluentui/react-portal@npm:9.8.18::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-portal%2F-%2Freact-portal-9.8.18.tgz"
-  dependencies:
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-    react-dom: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/b8c8aa93d913b6169687e6dfc74c0d29f58d98eead2e0ed267cacb00c14f05955fc577daa1a8f4a8453db310950ec587c446faea4a7b4f760cfdc41672c2ed89
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-positioning@npm:^9.23.5":
-  version: 9.23.5
-  resolution: "@fluentui/react-positioning@npm:9.23.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-positioning%2F-%2Freact-positioning-9.23.5.tgz"
-  dependencies:
-    "@floating-ui/devtools": "npm:^0.2.3"
-    "@floating-ui/dom": "npm:^1.6.12"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-    use-sync-external-store: "npm:^1.4.0"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/fd63b341235bcc81242482c9385e0b0c90776ef76b9ffe29f87a51ef9a22a8ae83c97981233198c883d07f0c8f1cbb51893eb411813634f736499be0305a94eb
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-progress@npm:^9.5.8":
-  version: 9.5.8
-  resolution: "@fluentui/react-progress@npm:9.5.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-progress%2F-%2Freact-progress-9.5.8.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/c60c0bc4a3bfc8e8e43ac2bce57d5b33518651d518158af10d2206b779162f9a5ddedeebadca779c1bfcdc56d972707bba2da9436393dab6e761ade7ea381bb7
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-provider@npm:^9.22.24":
-  version: 9.22.24
-  resolution: "@fluentui/react-provider@npm:9.22.24::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-provider%2F-%2Freact-provider-9.22.24.tgz"
-  dependencies:
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/core": "npm:^1.16.0"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/f851f68e37f301c3734f843ad123bfd798f129d9f669f3099d744452c65b14b61613f57aa07168d540a126882c40cbe4ba2d623b20c0865ffb0011707cfbbf7f
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-radio@npm:^9.6.8":
-  version: 9.6.8
-  resolution: "@fluentui/react-radio@npm:9.6.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-radio%2F-%2Freact-radio-9.6.8.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-label": "npm:^9.4.7"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/2cc0b7fe5524be8a09fa846d40a99ed89b6b9f356f8a1dc5b3e9a66adc253320b4405067d64e9263469f35e974d227600b1aa80cb788215c0ff2f6cc791eced4
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-rating@npm:^9.4.9":
-  version: 9.4.9
-  resolution: "@fluentui/react-rating@npm:9.4.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-rating%2F-%2Freact-rating-9.4.9.tgz"
-  dependencies:
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/0276a661e57c47d4394a29c872c14f8ee66a045776ce33f7578acc2303ca5c12334e1651e55a924b2d51fb9ca8ca70b868538754c11b213adbf64698b4e60080
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-search@npm:^9.4.10":
-  version: 9.4.10
-  resolution: "@fluentui/react-search@npm:9.4.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-search%2F-%2Freact-search-9.4.10.tgz"
-  dependencies:
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-input": "npm:^9.8.10"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/e58b2f641d09a63d8eff48bb30d722daa7e343b429809929183661004508c6c0b1dba709d9f4cf84cc1ac6af6ea55fa523c653eb50653e6a0bb01415092ab009
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-select@npm:^9.5.9":
-  version: 9.5.9
-  resolution: "@fluentui/react-select@npm:9.5.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-select%2F-%2Freact-select-9.5.9.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/3e8ea647c2ea636d3be70651ebdad22934058dfad3ae0fb4e22e20a39bae3838f8fd38d091593c87cf3f9a98d4c67bc0788d6f34a97f0f5365c6caba47470b21
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-shared-contexts@npm:^9.26.4, @fluentui/react-shared-contexts@npm:^9.26.5":
-  version: 9.26.5
-  resolution: "@fluentui/react-shared-contexts@npm:9.26.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-shared-contexts%2F-%2Freact-shared-contexts-9.26.5.tgz"
-  dependencies:
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/f2ffccb58453759b5c3ade027483c922161b454c66fdbebf784dd7b6fbdcc74933c7cab6fe03c4ffce47f1df174f1e0062dc85111348ace62f2656105d286a96
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-skeleton@npm:^9.7.8":
-  version: 9.7.8
-  resolution: "@fluentui/react-skeleton@npm:9.7.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-skeleton%2F-%2Freact-skeleton-9.7.8.tgz"
-  dependencies:
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/b85a04a587b70c0e45d76ccf751b11150909f331ee0d1c60a3bdd830467ae329c49dcc4330ce4d76791b5428b292f59b7f14940f6c7430588dedf71d894aa519
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-slider@npm:^9.6.9":
-  version: 9.6.9
-  resolution: "@fluentui/react-slider@npm:9.6.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-slider%2F-%2Freact-slider-9.6.9.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/a3181135da381efe3f5e5b1960a60e68046ff25ec99b75d1325f3f1bb471f4e2ae1e1b248adae73da84db9ea1786da2d450a3048aafcc7164ef1ca09a8ab1dc2
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-spinbutton@npm:^9.6.9":
-  version: 9.6.9
-  resolution: "@fluentui/react-spinbutton@npm:9.6.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-spinbutton%2F-%2Freact-spinbutton-9.6.9.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/3d2edd3effce7c9df504e3c4beecd636592d446fe012bce3de2986ab8803a9154f090317cededd6a6d74beb063ae6987a9b8c1e03dbf35d64913377f44d07cc4
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-spinner@npm:^9.8.8":
-  version: 9.8.8
-  resolution: "@fluentui/react-spinner@npm:9.8.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-spinner%2F-%2Freact-spinner-9.8.8.tgz"
-  dependencies:
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-label": "npm:^9.4.7"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/c5bcce3be02f505c909bce5a48613227d34a79e39820efb72c23899e16717fa18756c69fd49da991fd71c4a3f499e170806076818d86a4885644f4b48cbf14f9
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-swatch-picker@npm:^9.6.4":
-  version: 9.6.4
-  resolution: "@fluentui/react-swatch-picker@npm:9.6.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-swatch-picker%2F-%2Freact-swatch-picker-9.6.4.tgz"
-  dependencies:
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/296f4a07ab4174f7c0b59a33797145cdcf610200d57650874abb512e63573a2b0ffe66590a0fe7d107217c6d4ca0f653eb9b066141ba574424da3c026f025170
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-switch@npm:^9.7.8":
-  version: 9.7.8
-  resolution: "@fluentui/react-switch@npm:9.7.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-switch%2F-%2Freact-switch-9.7.8.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-label": "npm:^9.4.7"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/5d5fd57154d0ced35d526bc05cb4429333c9d4d6bf8bec3e5d7df85cf281d28a402023bcae46691e338481ecbeb0082b584c3c6454d7ba7fd932209e8d842b6c
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-table@npm:^9.20.0":
-  version: 9.20.0
-  resolution: "@fluentui/react-table@npm:9.20.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-table%2F-%2Freact-table-9.20.0.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-avatar": "npm:^9.11.11"
-    "@fluentui/react-checkbox": "npm:^9.6.7"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-radio": "npm:^9.6.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/b7caf6a9d1ff23a41fb65a024af91f2cd5ec91dd28f9d6f7c6d183f4fa5e2bf37756a4b258b94dae89880ea62292dd4efbd2faa7da360d3bfc1598d04a82a964
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-tabs@npm:^9.12.7":
-  version: 9.12.7
-  resolution: "@fluentui/react-tabs@npm:9.12.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-tabs%2F-%2Freact-tabs-9.12.7.tgz"
-  dependencies:
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/50ea418210ab7e1361432df979f0f6b79f25f74a65899036702d53a0ec6ff3d869fdab2a67a13bad135473f5410895ded3e3198aa511d18f3831bc8a4a4d8bc6
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-tabster@npm:^9.26.18, @fluentui/react-tabster@npm:^9.26.20":
-  version: 9.26.20
-  resolution: "@fluentui/react-tabster@npm:9.26.20::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-tabster%2F-%2Freact-tabster-9.26.20.tgz"
-  dependencies:
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-    keyborg: "npm:^3.498.0"
-    tabster: "npm:^8.8.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/cb0629673c755d53c95dc11dac361bd138bb2d0f6fe9d0c142bf7d4fba9974e1d8162aaa8101f8d4da6a6153176d53504ee5e0a80071806bd6ac3223e8962d1a
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-tag-picker@npm:^9.11.0":
-  version: 9.11.0
-  resolution: "@fluentui/react-tag-picker@npm:9.11.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-tag-picker%2F-%2Freact-tag-picker-9.11.0.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-combobox": "npm:^9.17.10"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-positioning": "npm:^9.23.5"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-tags": "npm:^9.9.10"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-    react-dom: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/f8c47689391a6c1b814c8aa3cd44cfef013127912b8b4964cedfb25f40e60b35baddd7c94947cc51e1b41413570a1c140a466de45a48cb924fc2f0a3b8d71b1a
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-tags@npm:^9.9.10":
-  version: 9.9.10
-  resolution: "@fluentui/react-tags@npm:9.9.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-tags%2F-%2Freact-tags-9.9.10.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-avatar": "npm:^9.11.11"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/1c0c140a3f7e10006526ee95ffb672a65ad063721ae89f3e24633bd64b5958285078c160bbae0d332dd3b522d903ac227b42b46da81b7b97f71ae9b0f79be96c
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-teaching-popover@npm:^9.7.10":
-  version: 9.7.10
-  resolution: "@fluentui/react-teaching-popover@npm:9.7.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-teaching-popover%2F-%2Freact-teaching-popover-9.7.10.tgz"
-  dependencies:
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-popover": "npm:^9.14.11"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-    use-sync-external-store: "npm:^1.4.0"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/38d346ab735cc0b2a6db22a65b9f2cf92ed7e6fbc7a3e2dae74df932776057e6cbbe0a02ea75849e7cce418e24ef43273d5172e095c286938c35c32323ea659b
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-text@npm:^9.6.22":
-  version: 9.6.22
-  resolution: "@fluentui/react-text@npm:9.6.22::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-text%2F-%2Freact-text-9.6.22.tgz"
-  dependencies:
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/ec14d4285bc8fc141bb3cb0acbd56d129e2a9f274be39a0b41d65c19f22343f9cc918cd1c378d034edb19e07f5753bfd0753686ddbdbf4b72750d70c460df8c5
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-textarea@npm:^9.7.9":
-  version: 9.7.9
-  resolution: "@fluentui/react-textarea@npm:9.7.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-textarea%2F-%2Freact-textarea-9.7.9.tgz"
-  dependencies:
-    "@fluentui/react-field": "npm:^9.5.7"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/c6b7762e90e46db9e8bce94dddf15f11a420923d6b9ce8c86bacbff442c27577c986861152844ec3a00a36b0ce015a7072406fe39a409e59dad397f670c55214
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-theme@npm:^9.2.2, @fluentui/react-theme@npm:^9.2.3":
-  version: 9.2.3
-  resolution: "@fluentui/react-theme@npm:9.2.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-theme%2F-%2Freact-theme-9.2.3.tgz"
-  dependencies:
-    "@fluentui/tokens": "npm:1.0.0-alpha.25"
-    "@swc/helpers": "npm:^0.5.1"
-  checksum: 10c0/894c20c4a398929be242276469953f62778c41459273d49bc658182cc75b5f6299a52680dc0bf5001fee641a887e1eef17cbb396857528db4962b7cd8133ead1
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-toast@npm:^9.8.6":
-  version: 9.8.6
-  resolution: "@fluentui/react-toast@npm:9.8.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-toast%2F-%2Freact-toast-9.8.6.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-aria": "npm:^9.17.17"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/7cc293713488849ddf86b742995037270db132ddb19afdc3086138127389a4d8384b2a04cc6d101228386b48078ce0c3621ff39b143207eef0138982d0da4bf1
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-toolbar@npm:^9.8.8":
-  version: 9.8.8
-  resolution: "@fluentui/react-toolbar@npm:9.8.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-toolbar%2F-%2Freact-toolbar-9.8.8.tgz"
+"@emnapi/wasi-threads@npm:1.2.3, @emnapi/wasi-threads@npm:^1.2.3":
+  version: 1.2.3
+  resolution: "@emnapi/wasi-threads@npm:1.2.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40emnapi%2Fwasi-threads%2F-%2Fwasi-threads-1.2.3.tgz"
   dependencies:
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-divider": "npm:^9.7.7"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/c1ad721d9cfb7b974e90c655ea2e272c82c41dc07e416c22c694190c50df2a1a58267c6d22a7b5ae9c9d521c0f88592b6a95649e99d64b8558b0733d5dc80b75
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-tooltip@npm:^9.10.9":
-  version: 9.10.9
-  resolution: "@fluentui/react-tooltip@npm:9.10.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-tooltip%2F-%2Freact-tooltip-9.10.9.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-portal": "npm:^9.8.18"
-    "@fluentui/react-positioning": "npm:^9.23.5"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/a47d81dbe70d8abff7c0188b136a11434b48f9016a2a43f58ee8a74ecff45d93641e93d6d2ca9720f744332faff8c1278d44550c9957643d2fa8b20ed46f2347
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-tree@npm:^9.17.2":
-  version: 9.17.2
-  resolution: "@fluentui/react-tree@npm:9.17.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-tree%2F-%2Freact-tree-9.17.2.tgz"
-  dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-avatar": "npm:^9.11.11"
-    "@fluentui/react-button": "npm:^9.11.4"
-    "@fluentui/react-checkbox": "npm:^9.6.7"
-    "@fluentui/react-context-selector": "npm:^9.2.22"
-    "@fluentui/react-icons": "npm:^2.0.245"
-    "@fluentui/react-jsx-runtime": "npm:^9.4.8"
-    "@fluentui/react-motion": "npm:^9.16.6"
-    "@fluentui/react-motion-components-preview": "npm:^0.15.11"
-    "@fluentui/react-radio": "npm:^9.6.8"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@fluentui/react-tabster": "npm:^9.26.20"
-    "@fluentui/react-theme": "npm:^9.2.3"
-    "@fluentui/react-utilities": "npm:^9.27.1"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-    react-dom: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/52a9a32329468bcaf947c3388a9e2a2742af7b6a5f66e97e90d706d089a09221f2c6e1b060fdc1485e19a07f3dc9677c8e56966b8954abc972bb2407efb8cb68
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/5aed84bc5dbe867973b20406ca1ed95661a4892ecaef80378fdf2d37424b3f7b9c428df8a3e1d82b783a3345a530032bf049e699e1f113ea52203c3e9b4e6ce5
   languageName: node
   linkType: hard
 
-"@fluentui/react-utilities@npm:*, @fluentui/react-utilities@npm:^9.26.7, @fluentui/react-utilities@npm:^9.27.1":
-  version: 9.27.1
-  resolution: "@fluentui/react-utilities@npm:9.27.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-utilities%2F-%2Freact-utilities-9.27.1.tgz"
+"@floating-ui/core@npm:^1.8.1":
+  version: 1.8.1
+  resolution: "@floating-ui/core@npm:1.8.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Fcore%2F-%2Fcore-1.8.1.tgz"
   dependencies:
-    "@fluentui/keyboard-keys": "npm:^9.0.10"
-    "@fluentui/react-shared-contexts": "npm:^9.26.5"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/8d83520c21e489e7317f5c093d4d26be9cca4005e63174b69c2809630b768dccb54ec3362cfc1656b8597656cc57f31e87fca467d2b6b96e43bff4b551ff1435
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-virtualizer@npm:9.0.0-alpha.116":
-  version: 9.0.0-alpha.116
-  resolution: "@fluentui/react-virtualizer@npm:9.0.0-alpha.116::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Freact-virtualizer%2F-%2Freact-virtualizer-9.0.0-alpha.116.tgz"
-  dependencies:
-    "@fluentui/react-jsx-runtime": "npm:^9.4.6"
-    "@fluentui/react-shared-contexts": "npm:^9.26.4"
-    "@fluentui/react-utilities": "npm:^9.26.7"
-    "@griffel/react": "npm:^1.5.32"
-    "@swc/helpers": "npm:^0.5.1"
-  peerDependencies:
-    "@types/react": ">=16.14.0 <20.0.0"
-    react: ">=16.14.0 <20.0.0"
-    react-dom: ">=16.14.0 <20.0.0"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/c6e38b5f2154770189673060ab8637121f6826e71cb67ce4fc772eff0912158ae0928de549858a2843d6615051389db131476c7b5d0bfd472bdae1af68bdc14e
-  languageName: node
-  linkType: hard
-
-"@fluentui/tokens@npm:1.0.0-alpha.25":
-  version: 1.0.0-alpha.25
-  resolution: "@fluentui/tokens@npm:1.0.0-alpha.25::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40fluentui%2Ftokens%2F-%2Ftokens-1.0.0-alpha.25.tgz"
-  dependencies:
-    "@swc/helpers": "npm:^0.5.1"
-  checksum: 10c0/a262e4d2ab3cfea52a6b123417469378b91afc963e714d790a7e09404ec97bacd93510eabea710c9c2b37336fa4fe22f5330400cc20d0bd545ded027b228aa02
+    "@floating-ui/utils": "npm:^0.2.13"
+  checksum: 10c0/62b7230b339a854dc66145e973d623fe31388bddb46438919fc2fed57373c0d6898ab5c112647f8e84df7a9f6356bf5593e1aca3afe2bd49f8e7f805dd30689d
   languageName: node
   linkType: hard
 
-"@griffel/core@npm:^1.16.0, @griffel/core@npm:^1.21.4":
-  version: 1.21.4
-  resolution: "@griffel/core@npm:1.21.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40griffel%2Fcore%2F-%2Fcore-1.21.4.tgz"
+"@floating-ui/dom@npm:^1.8.1":
+  version: 1.8.1
+  resolution: "@floating-ui/dom@npm:1.8.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Fdom%2F-%2Fdom-1.8.1.tgz"
   dependencies:
-    "@emotion/hash": "npm:^0.9.0"
-    "@griffel/style-types": "npm:^1.4.3"
-    csstype: "npm:^3.2.3"
-    rtl-css-js: "npm:^1.16.1"
-    stylis: "npm:^4.4.0"
-    tslib: "npm:^2.1.0"
-  checksum: 10c0/ff8a5edba5c74b71428516bcf01b5822ba0314c656d59ec3b12f625bae99d9d366a219c1848383bf3c42f0bf4373bc2366199a75aa67e1e685cda6b05eeb0a3b
+    "@floating-ui/core": "npm:^1.8.1"
+    "@floating-ui/utils": "npm:^0.2.13"
+  checksum: 10c0/ca5f3e74df2778b1af3153b41ef1aa6b617b721c3fb7d0ebf9449ebf904dc17877be36f5bad3f246ebb3d84a685c749d2bb8786962185338a7dd715fd94c940c
   languageName: node
   linkType: hard
 
-"@griffel/react@npm:^1.5.32, @griffel/react@npm:^1.6.1":
-  version: 1.7.8
-  resolution: "@griffel/react@npm:1.7.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40griffel%2Freact%2F-%2Freact-1.7.8.tgz"
+"@floating-ui/react-dom@npm:^2.0.0":
+  version: 2.1.10
+  resolution: "@floating-ui/react-dom@npm:2.1.10::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Freact-dom%2F-%2Freact-dom-2.1.10.tgz"
   dependencies:
-    "@griffel/core": "npm:^1.21.4"
-    tslib: "npm:^2.1.0"
+    "@floating-ui/dom": "npm:^1.8.1"
   peerDependencies:
-    react: ">=16.14.0 <20.0.0"
-  checksum: 10c0/4e9e37e6e9703e1f32752db43ddabef3c3846c4f30d757a11fb53302973fa4d26b0b22e61f7d20b2b25dade72cd64d28cbecf78e699fe6e076c01909ad2f3a52
+    react: ">=16.8.0"
+    react-dom: ">=16.8.0"
+  checksum: 10c0/284f82e496daef835228000845ae45c9a8dedb2de8d6c7ea7b905324e63fbfd8e6b16610d51f23d5d738d0cea78753f3f285a74f4b2c7bad76d463296b329ff8
   languageName: node
   linkType: hard
 
-"@griffel/style-types@npm:^1.4.3":
-  version: 1.4.3
-  resolution: "@griffel/style-types@npm:1.4.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40griffel%2Fstyle-types%2F-%2Fstyle-types-1.4.3.tgz"
-  dependencies:
-    csstype: "npm:^3.2.3"
-  checksum: 10c0/553b32122af5dd8e226c3333b9cec4af972626b98a0cb5e82381a939434a9d3e658874420d612724727f3e953808289afd11cd8f209fdf4507df0bec402d84c3
+"@floating-ui/utils@npm:^0.2.13":
+  version: 0.2.13
+  resolution: "@floating-ui/utils@npm:0.2.13::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40floating-ui%2Futils%2F-%2Futils-0.2.13.tgz"
+  checksum: 10c0/5ffdfb0ccf34e078fb255fda8a424dd88f2e1e22fd626ea61a624056eaa669e17b62a5288c9919ba0f30a1807cd499d1648c2b3a5e0fa07c241639ff3e27836e
   languageName: node
   linkType: hard
 
@@ -2000,6 +441,50 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@jridgewell/gen-mapping@npm:^0.3.5":
+  version: 0.3.13
+  resolution: "@jridgewell/gen-mapping@npm:0.3.13::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40jridgewell%2Fgen-mapping%2F-%2Fgen-mapping-0.3.13.tgz"
+  dependencies:
+    "@jridgewell/sourcemap-codec": "npm:^1.5.0"
+    "@jridgewell/trace-mapping": "npm:^0.3.24"
+  checksum: 10c0/9a7d65fb13bd9aec1fbab74cda08496839b7e2ceb31f5ab922b323e94d7c481ce0fc4fd7e12e2610915ed8af51178bdc61e168e92a8c8b8303b030b03489b13b
+  languageName: node
+  linkType: hard
+
+"@jridgewell/remapping@npm:^2.3.5":
+  version: 2.3.5
+  resolution: "@jridgewell/remapping@npm:2.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40jridgewell%2Fremapping%2F-%2Fremapping-2.3.5.tgz"
+  dependencies:
+    "@jridgewell/gen-mapping": "npm:^0.3.5"
+    "@jridgewell/trace-mapping": "npm:^0.3.24"
+  checksum: 10c0/3de494219ffeb2c5c38711d0d7bb128097edf91893090a2dbc8ee0b55d092bb7347b1fd0f478486c5eab010e855c73927b1666f2107516d472d24a73017d1194
+  languageName: node
+  linkType: hard
+
+"@jridgewell/resolve-uri@npm:^3.1.0":
+  version: 3.1.3
+  resolution: "@jridgewell/resolve-uri@npm:3.1.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40jridgewell%2Fresolve-uri%2F-%2Fresolve-uri-3.1.3.tgz"
+  checksum: 10c0/b1c5b380e425337d6b9ede3174d88827966afd4cb2bcc80f6dfed16de2b199feb87e5fc8431d884a3aa878dfe422c6259241b2e5c8b13973f0c41f9b0ee4f467
+  languageName: node
+  linkType: hard
+
+"@jridgewell/sourcemap-codec@npm:^1.4.14, @jridgewell/sourcemap-codec@npm:^1.5.0, @jridgewell/sourcemap-codec@npm:^1.6.0":
+  version: 1.6.0
+  resolution: "@jridgewell/sourcemap-codec@npm:1.6.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40jridgewell%2Fsourcemap-codec%2F-%2Fsourcemap-codec-1.6.0.tgz"
+  checksum: 10c0/b5be700e45a775f218589c3466c4ffea630582b4988657652da464e5ab8a7d18bf928ee4fd2363fb346ede4bea9c6ff0bae05a538358c4565ece6199531b5f72
+  languageName: node
+  linkType: hard
+
+"@jridgewell/trace-mapping@npm:^0.3.24":
+  version: 0.3.31
+  resolution: "@jridgewell/trace-mapping@npm:0.3.31::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40jridgewell%2Ftrace-mapping%2F-%2Ftrace-mapping-0.3.31.tgz"
+  dependencies:
+    "@jridgewell/resolve-uri": "npm:^3.1.0"
+    "@jridgewell/sourcemap-codec": "npm:^1.4.14"
+  checksum: 10c0/4b30ec8cd56c5fd9a661f088230af01e0c1a3888d11ffb6b47639700f71225be21d1f7e168048d6d4f9449207b978a235c07c8f15c07705685d16dc06280e9d9
+  languageName: node
+  linkType: hard
+
 "@lezer/common@npm:^1.0.0, @lezer/common@npm:^1.1.0, @lezer/common@npm:^1.2.0, @lezer/common@npm:^1.3.0, @lezer/common@npm:^1.5.0":
   version: 1.5.7
   resolution: "@lezer/common@npm:1.5.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40lezer%2Fcommon%2F-%2Fcommon-1.5.7.tgz"
@@ -2040,6 +525,18 @@ __metadata:
   version: 1.0.4
   resolution: "@marijn/find-cluster-break@npm:1.0.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40marijn%2Ffind-cluster-break%2F-%2Ffind-cluster-break-1.0.4.tgz"
   checksum: 10c0/6b3dc07fbccacad4cb58029bae59a106dd51be91a15b2810a62e4bf7adc633091eb0a23619f4da7f83f8b52c739b6f5674e8204883d1b34798df9bbf8f472df6
+  languageName: node
+  linkType: hard
+
+"@napi-rs/wasm-runtime@npm:^1.2.2":
+  version: 1.3.1
+  resolution: "@napi-rs/wasm-runtime@npm:1.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40napi-rs%2Fwasm-runtime%2F-%2Fwasm-runtime-1.3.1.tgz"
+  dependencies:
+    "@tybys/wasm-util": "npm:^0.11.0"
+  peerDependencies:
+    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+  checksum: 10c0/a8f6f0a98e65f21ef8b500b4ef23a1e51328b548759119753687284223a11fc82c86f4c5bd8556c72eb34660f425cac87fd6d21b623e7b761bcdab8e4b19b701
   languageName: node
   linkType: hard
 
@@ -2230,10 +727,1471 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@swc/helpers@npm:0.5.24, @swc/helpers@npm:^0.5.1":
+"@radix-ui/react-accessible-icon@npm:1.2.5":
+  version: 1.2.5
+  resolution: "@radix-ui/react-accessible-icon@npm:1.2.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-accessible-icon%2F-%2Freact-accessible-icon-1.2.5.tgz"
+  dependencies:
+    "@radix-ui/react-visually-hidden": "npm:1.2.17"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/0217e61848679cb3f6dd75ee0c6afa310d228a42415f39b15544cbd9d61a0b958b77f26a73cb534ecde42bf9537f69b4858f80a5ba2f76f0193c6bb17c44d44f
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-accordion@npm:1.3.6":
+  version: 1.3.6
+  resolution: "@radix-ui/react-accordion@npm:1.3.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-accordion%2F-%2Freact-accordion-1.3.6.tgz"
+  dependencies:
+    "@radix-ui/react-collapsible": "npm:1.2.6"
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/0f754df47c3395211455d278fe291cbe041bb2c8a700da2171aae1f8d6a51f63dd2bb24f1d6a0c35b1c5ad93dff323e35bd66be6977eb6926f17f0cb576dbd47
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-alert-dialog@npm:1.2.6":
+  version: 1.2.6
+  resolution: "@radix-ui/react-alert-dialog@npm:1.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-alert-dialog%2F-%2Freact-alert-dialog-1.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-dialog": "npm:1.3.6"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/a382e938d6b68c556ac6346caafc206a76b41a6eabcebdf99eca4d537674513868c44bcf3ade6c28e09009cbdcd45e1a5aea121af0b210aef52b60f59fabd270
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-arrow@npm:1.1.21":
+  version: 1.1.21
+  resolution: "@radix-ui/react-arrow@npm:1.1.21::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-arrow%2F-%2Freact-arrow-1.1.21.tgz"
+  dependencies:
+    "@radix-ui/react-primitive": "npm:2.2.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/b79997d92e321ffbaeb1d3b464147e833e09826fb4807b74b4c3ee9da3d7a5685bfed79fb448c37da69f9322fbd5d21fe993a0709bc930e78908a52d812453ff
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-aspect-ratio@npm:1.2.4":
+  version: 1.2.4
+  resolution: "@radix-ui/react-aspect-ratio@npm:1.2.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-aspect-ratio%2F-%2Freact-aspect-ratio-1.2.4.tgz"
+  dependencies:
+    "@radix-ui/react-primitive": "npm:2.2.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/f67e05dfe5f87d4c5df0024009aeaee7846c648933f94afdd198d63b7ce1ffba945b3ca92f1ddced0467826b7d72ea1e7c01e6cf774e80a8cad5db0d90776225
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-avatar@npm:1.3.5":
+  version: 1.3.5
+  resolution: "@radix-ui/react-avatar@npm:1.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-avatar%2F-%2Freact-avatar-1.3.5.tgz"
+  dependencies:
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/c92988915aa5c9adf7b14b3258f2c7bbf78ef4ab5566724c729bbbee6c29d67a013aecdd79bd692e7ff9efda75d1370368980dfae76789738f81b632c7df352e
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-checkbox@npm:1.4.6":
+  version: 1.4.6
+  resolution: "@radix-ui/react-checkbox@npm:1.4.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-checkbox%2F-%2Freact-checkbox-1.4.6.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/react-use-size": "npm:1.1.8"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/b5ca82cd08b0a308c5b48c4861c1331d2beb30791ee5fe89894123c52726bc0f7c78756fe22163b468a9c3085c45e977425d215e5755e9e98aacb454d79a9a46
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-collapsible@npm:1.2.6":
+  version: 1.2.6
+  resolution: "@radix-ui/react-collapsible@npm:1.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-collapsible%2F-%2Freact-collapsible-1.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/a09db9ece7a2d3172dc5421da882adfbd3acef27c1f7c5baa458faed728c9b2280248091c85c7dbdab7ce08179495331ddc645e22a528920db5e4052b1a8b711
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-collection@npm:1.2.4":
+  version: 1.2.4
+  resolution: "@radix-ui/react-collection@npm:1.2.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-collection%2F-%2Freact-collection-1.2.4.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/617060a0171634c33baceb31e9aedfc4ece2d4c6ebe27eacff2fc2b09aff46fd29fe007a6bf40f33c133d23a34a7d4b18f583a5975578798251ee357aa79362b
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-compose-refs@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-compose-refs@npm:1.1.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-compose-refs%2F-%2Freact-compose-refs-1.1.7.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/310c42f6d99900a5400684d153fa36fa6f1cd6cd43ee32f5b103f7e6e5ef247f08c434649b6dec3bc5a414f9667865b33a92e71fdf1b59b1724362b5f26ae5ca
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-context-menu@npm:2.5.1":
+  version: 2.5.1
+  resolution: "@radix-ui/react-context-menu@npm:2.5.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-context-menu%2F-%2Freact-context-menu-2.5.1.tgz"
+  dependencies:
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-menu": "npm:2.3.1"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/48f87195371e51961d335fa1442cc047ba159c66143466fc61efd1c7fe1c8b4ab79321f31749958a909c4b82632395b5034326020c790b84d9348a625c6ac7f9
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-context@npm:1.3.2":
+  version: 1.3.2
+  resolution: "@radix-ui/react-context@npm:1.3.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-context%2F-%2Freact-context-1.3.2.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/c93f9fd588337129a2701791f6fb480fdd630adcdaf463e19d071cab8dcb93ecacaa94460054bb0bbe8ed780bc4e32b393736727a8f3565a2d3a20cd075ff408
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-dialog@npm:1.3.6":
+  version: 1.3.6
+  resolution: "@radix-ui/react-dialog@npm:1.3.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-dialog%2F-%2Freact-dialog-1.3.6.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-focus-guards": "npm:1.2.2"
+    "@radix-ui/react-focus-scope": "npm:1.3.5"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+    react-remove-scroll: "npm:^2.7.2"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/81921e1f8bf4bf6f3620478e4bf74d2972cde683cebfe1563a5b96d06b3f7342ff21d4dd3ba7b8009c40f92e9f5567dd8a927c8b3a1641fd38bc1e7f4b8bd2fe
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-direction@npm:1.2.2":
+  version: 1.2.2
+  resolution: "@radix-ui/react-direction@npm:1.2.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-direction%2F-%2Freact-direction-1.2.2.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/eb7999bfaa05c71244408a4fee60b82b830123aa5236acd4a685d75d6c98efb6046c8ccf7eba54c50f46cc1be019ea4ed0e7f8e143462c0716d26b202fab166c
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-dismissable-layer@npm:1.2.5":
+  version: 1.2.5
+  resolution: "@radix-ui/react-dismissable-layer@npm:1.2.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-dismissable-layer%2F-%2Freact-dismissable-layer-1.2.5.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-effect-event": "npm:0.0.7"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/0c235362b1b3525c947fa95efc79acffb7940bbbe3da4601ebb0098db4dfdf5422d7a74412d1eab96a95fc3ef41b3746becf31574e1b02e660b51c16fafc122a
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-dropdown-menu@npm:2.3.1":
+  version: 2.3.1
+  resolution: "@radix-ui/react-dropdown-menu@npm:2.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-dropdown-menu%2F-%2Freact-dropdown-menu-2.3.1.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-menu": "npm:2.3.1"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/89d8076c0cfaa28101d1221a4656dd62ab5b4b201ba92254c7af18440493a2b9f2580ed129702d45fbccd5c7bd6cca0b0b9efeb2aaef347f04e0dd19e9334a6f
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-focus-guards@npm:1.2.2":
+  version: 1.2.2
+  resolution: "@radix-ui/react-focus-guards@npm:1.2.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-focus-guards%2F-%2Freact-focus-guards-1.2.2.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/7043752a10959fe3f5436e6e3118a2dab3fd256ffe66d83601ecba89c6bb1a05902e81a1c270eebb65018683071235d28cb1be5cc41ff5bf76e3f906da0e56b0
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-focus-scope@npm:1.3.5":
+  version: 1.3.5
+  resolution: "@radix-ui/react-focus-scope@npm:1.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-focus-scope%2F-%2Freact-focus-scope-1.3.5.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/927b967a78f4642fc5631d6c09c7502b9c9161333695c6375d9ab04c09f2dd2c371f2d062f79b6dc73f760a62f8820bb217ee99e5b105e698be15b4f86393305
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-form@npm:0.3.5":
+  version: 0.3.5
+  resolution: "@radix-ui/react-form@npm:0.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-form%2F-%2Freact-form-0.3.5.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-label": "npm:2.1.21"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/febc22b79447b181f547d5ec7680216e9294ff517c9b38f53b1ea9d24076e252d9b7777381cc65fe6ce3c2fbc46f91953aca9fe29b199e0c125d5a62e7c03684
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-hover-card@npm:1.3.1":
+  version: 1.3.1
+  resolution: "@radix-ui/react-hover-card@npm:1.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-hover-card%2F-%2Freact-hover-card-1.3.1.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-focus-scope": "npm:1.3.5"
+    "@radix-ui/react-popper": "npm:1.5.1"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/2a235f9d8fa852e8f8a29dacc5d384d3a5aefce77e05efbf4953a9282903f6b46dafeb68b308177da7753dc165e6abeb18a9e44ed5df3a5eeaefa983af915540
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-id@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-id@npm:1.1.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-id%2F-%2Freact-id-1.1.7.tgz"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/3ea2acf49f2c58e26db267c2987d534bf100fba34b673b43b0ded95009f0ff4e6d63abc547f099849f7b20bdda490989791c2c7082d8409997bdf1ef54506337
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-label@npm:2.1.21":
+  version: 2.1.21
+  resolution: "@radix-ui/react-label@npm:2.1.21::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-label%2F-%2Freact-label-2.1.21.tgz"
+  dependencies:
+    "@radix-ui/react-primitive": "npm:2.2.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/cc8d1afda4b6dd081589535cb36f0d31c0f8efc1a9290aa9f7f420692d23f4878a3f918ce03932916b25c9b30d3f0d47c69f2dbe718f80d5757d422495891838
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-menu@npm:2.3.1":
+  version: 2.3.1
+  resolution: "@radix-ui/react-menu@npm:2.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-menu%2F-%2Freact-menu-2.3.1.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-focus-guards": "npm:1.2.2"
+    "@radix-ui/react-focus-scope": "npm:1.3.5"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-popper": "npm:1.5.1"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/utils": "npm:0.0.6"
+    react-remove-scroll: "npm:^2.7.2"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/c83f6e0375dd00c02f0783b57d103a5585aa0bb2879b9036c1608fd13adeaec1554f68e57d9a89b6b193f5eddc2ecddf55ffd6c62964762ee00d4cf18ead46b7
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-menubar@npm:1.3.1":
+  version: 1.3.1
+  resolution: "@radix-ui/react-menubar@npm:1.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-menubar%2F-%2Freact-menubar-1.3.1.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-menu": "npm:2.3.1"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/a85dd16559422b4c086041120e5c420861ea87ccbee928beec51d28112b29f0b9fd86ebc6c513a961771a27d05394d587efa4d749a70e3eef6372322e3a3454f
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-navigation-menu@npm:1.4.6":
+  version: 1.4.6
+  resolution: "@radix-ui/react-navigation-menu@npm:1.4.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-navigation-menu%2F-%2Freact-navigation-menu-1.4.6.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/react-use-previous": "npm:1.1.6"
+    "@radix-ui/react-visually-hidden": "npm:1.2.17"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/4e2b67843443423cd4615f9eae4ddb657cde49f896df111959b640ce3ad344b74f236aaa3b5fe5beb922ba69c4faf03b354f52052b80e1b1b37b4008ffd2e0c3
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-one-time-password-field@npm:0.2.6":
+  version: 0.2.6
+  resolution: "@radix-ui/react-one-time-password-field@npm:0.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-one-time-password-field%2F-%2Freact-one-time-password-field-0.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-effect-event": "npm:0.0.7"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/f6dd6d475fb3720fb3b7e1dd625f1d62c5bed79da0ba219d105e2633947ce0f4f4a216f0bf55c02063a9c8bda35bb9a1260759078a7122323712d137861c549c
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-password-toggle-field@npm:0.2.6":
+  version: 0.2.6
+  resolution: "@radix-ui/react-password-toggle-field@npm:0.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-password-toggle-field%2F-%2Freact-password-toggle-field-0.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-effect-event": "npm:0.0.7"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/6a987d67a29d030667ea1a1e365e4aa26f8f251d20584f23ec5fdbe44139d348006aa87acfea783e1623a03e67b3239599bdb43363a3c0e5c40c02494ccbca1a
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-popover@npm:1.4.1":
+  version: 1.4.1
+  resolution: "@radix-ui/react-popover@npm:1.4.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-popover%2F-%2Freact-popover-1.4.1.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-focus-guards": "npm:1.2.2"
+    "@radix-ui/react-focus-scope": "npm:1.3.5"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-popper": "npm:1.5.1"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+    react-remove-scroll: "npm:^2.7.2"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/26865ec902c40cfa0bf5003be223bf4313fdc0e93f465b83a1167f2c70625d66840463591ab9e254d09eb444b2674971456c868463897736e1bb30b8876d9a87
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-popper@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@radix-ui/react-popper@npm:1.5.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-popper%2F-%2Freact-popper-1.5.1.tgz"
+  dependencies:
+    "@floating-ui/react-dom": "npm:^2.0.0"
+    "@radix-ui/react-arrow": "npm:1.1.21"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/react-use-size": "npm:1.1.8"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/118c7a416b8e8ca48a0b323604b0bd329c192051fd175df5d531f9794fe31a3e0aac6f484acc2e3510abe658e3a981dc45ccad1606025bb5f9aaa3f7492ad35f
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-portal@npm:1.3.1":
+  version: 1.3.1
+  resolution: "@radix-ui/react-portal@npm:1.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-portal%2F-%2Freact-portal-1.3.1.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/335ae6cff1628cf4619ff7a3daa3b2b5f1f37393b373a844625e0cf283ad0701cf0a01b929c749a3c89eb93b05b3c5b57c0df821ea209bee9a1a3a2153dc4600
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-presence@npm:1.1.15":
+  version: 1.1.15
+  resolution: "@radix-ui/react-presence@npm:1.1.15::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-presence%2F-%2Freact-presence-1.1.15.tgz"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/4a1bdfa1b86db32d883398ede301760b544a09555ca5b8b89f9bc762f5e7f6d7c3dca7ec2b3c7e511ccfd8ca3d8cf4ee395cbdccdb6c6f00c54cdd4aea4fa8ac
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-primitive@npm:2.2.4":
+  version: 2.2.4
+  resolution: "@radix-ui/react-primitive@npm:2.2.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-primitive%2F-%2Freact-primitive-2.2.4.tgz"
+  dependencies:
+    "@radix-ui/react-slot": "npm:1.5.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/58ffb626b2908d5d5888f85c2138134fdaa328ce04a8dad34da4516512769159440a2b0f6e6535d1a36e813091464f4eee7c52f050f513efec7e4bc622824d25
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-progress@npm:1.2.5":
+  version: 1.2.5
+  resolution: "@radix-ui/react-progress@npm:1.2.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-progress%2F-%2Freact-progress-1.2.5.tgz"
+  dependencies:
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/977718ce3d7973873d84d2f5280d4ec9a191192bd04164cf8329cac944c006a41ae992e27e8d3c87ccdf0b7a8e123072957e3402f40649d2953953a7d3777ca6
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-radio-group@npm:1.5.6":
+  version: 1.5.6
+  resolution: "@radix-ui/react-radio-group@npm:1.5.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-radio-group%2F-%2Freact-radio-group-1.5.6.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/react-use-size": "npm:1.1.8"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/b1f7b5a174938b8c1281034770375935151e1da5db3f8286ecb475c9fc6af9d6d917d2a98adeb58b2cbae1367adf5d3dcaacb6acb6eacbc886c28868be454a77
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-roving-focus@npm:1.2.6":
+  version: 1.2.6
+  resolution: "@radix-ui/react-roving-focus@npm:1.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-roving-focus%2F-%2Freact-roving-focus-1.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/cef979f5b97896f7bfe4408767af4866c8cbf15ddc792d96c24250b494b0dad864b9f94530acb393ab366ee6cbde74190db2b0a58780a1dc4820ea94ac26724e
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-scroll-area@npm:1.4.5":
+  version: 1.4.5
+  resolution: "@radix-ui/react-scroll-area@npm:1.4.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-scroll-area%2F-%2Freact-scroll-area-1.4.5.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/8bafe6a282f18e2d6550616d7231625b7d97b689b201a5c1210363f3f691055fb3d58182f7cd39eee03ec5bf68cc453eaae9020bd20cd1c1dd4d6a6a2b144732
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-select@npm:2.5.1":
+  version: 2.5.1
+  resolution: "@radix-ui/react-select@npm:2.5.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-select%2F-%2Freact-select-2.5.1.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-focus-guards": "npm:1.2.2"
+    "@radix-ui/react-focus-scope": "npm:1.3.5"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-popper": "npm:1.5.1"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/react-visually-hidden": "npm:1.2.17"
+    "@radix-ui/utils": "npm:0.0.6"
+    react-remove-scroll: "npm:^2.7.2"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/948bcafa5bb60978314b7ea0cd3dbcba3c19d5fdb28dd5d83137ebd8f67f08b2543f63833c4a365edbb4314df377ac8a934b5e6a0b1e1ae96f466f479edb6727
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-separator@npm:1.2.4":
+  version: 1.2.4
+  resolution: "@radix-ui/react-separator@npm:1.2.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-separator%2F-%2Freact-separator-1.2.4.tgz"
+  dependencies:
+    "@radix-ui/react-primitive": "npm:2.2.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/1beca074432eebf83b658f7e84676b77b4fc4c8914e250e6b47e0c420f0f53f69d7cbedd8236fe8b4624c51b692fbd6b0f7fd25859edeec98926679f7fdd9bc1
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-slider@npm:1.7.1":
+  version: 1.7.1
+  resolution: "@radix-ui/react-slider@npm:1.7.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-slider%2F-%2Freact-slider-1.7.1.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/react-use-size": "npm:1.1.8"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/32d563941a55ac481f10b409dface1827ada45dcf4c83bd5031f3af78888d43449fa8de7ad0cc7c89e51109b6836a448ab4e3295d6f6fec47dbefe114d64855a
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-slot@npm:1.5.4":
+  version: 1.5.4
+  resolution: "@radix-ui/react-slot@npm:1.5.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-slot%2F-%2Freact-slot-1.5.4.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/99dda4d5273d2bf341a599bcf6833f7ece9c7d7b14e61dcf3d0bc5540e6d138f7a94708c91d50cbfa465c3daad029cf12c2600ab29cc5377e9c93b6008179665
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-switch@npm:1.4.6":
+  version: 1.4.6
+  resolution: "@radix-ui/react-switch@npm:1.4.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-switch%2F-%2Freact-switch-1.4.6.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/react-use-size": "npm:1.1.8"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/7cf1659aa1206e925a41578f77557c9efa3e1ac5f4c8d02c6c949076db9b458b4c9d1adc0a6428f2d582e1880f3fa24ef0d5044b12f6f5e0ea9958c66b3dbdbb
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-tabs@npm:1.2.6":
+  version: 1.2.6
+  resolution: "@radix-ui/react-tabs@npm:1.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-tabs%2F-%2Freact-tabs-1.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/0326b8cb977af8d07e0c079da251becaef0507a7958910cfe68c2c9e5f4743ef91c5427a423f64ce258043128c179ec178e443a61d61b469f3238673a419d133
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-toast@npm:1.3.6":
+  version: 1.3.6
+  resolution: "@radix-ui/react-toast@npm:1.3.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-toast%2F-%2Freact-toast-1.3.6.tgz"
+  dependencies:
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/react-visually-hidden": "npm:1.2.17"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/e29fd5947aefd0d52d19d44513d24e72f65153ba3c3d6497c8e1d05984af265641e374ef8281b75ddc44d153e7ee9d10d4c198f90831526e3e5e8d852bf1dbf5
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-toggle-group@npm:1.2.6":
+  version: 1.2.6
+  resolution: "@radix-ui/react-toggle-group@npm:1.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-toggle-group%2F-%2Freact-toggle-group-1.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-toggle": "npm:1.2.5"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/1cba4eb70a543d01b7166ebfd80cca48a4cfc842a6fd738194b14b884db4b369622087099e3415a718ff42d9da1837d4276fb7b5d6842e58ddf69093e9dac3b8
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-toggle@npm:1.2.5":
+  version: 1.2.5
+  resolution: "@radix-ui/react-toggle@npm:1.2.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-toggle%2F-%2Freact-toggle-1.2.5.tgz"
+  dependencies:
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/cbc56d6d48eee9aa761a40c30130de594159d6a792fd4e139ae336de180257d72ba8c09c178c5459aabe021b39f3c7c5bd269b0d98e5e9ce2e5f54518973e044
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-toolbar@npm:1.2.6":
+  version: 1.2.6
+  resolution: "@radix-ui/react-toolbar@npm:1.2.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-toolbar%2F-%2Freact-toolbar-1.2.6.tgz"
+  dependencies:
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-separator": "npm:1.2.4"
+    "@radix-ui/react-toggle-group": "npm:1.2.6"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/d7925db042e51b0f26cd87b99efbb0a0382a50efab3ad41e212a0a476e030b42a9eb3c2b6764c46ff3092a2a14559990087ccf29d720c77ff3cbaf2b8930960f
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-tooltip@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@radix-ui/react-tooltip@npm:1.5.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-tooltip%2F-%2Freact-tooltip-1.5.1.tgz"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-focus-scope": "npm:1.3.5"
+    "@radix-ui/react-id": "npm:1.1.7"
+    "@radix-ui/react-popper": "npm:1.5.1"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/react-visually-hidden": "npm:1.2.17"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/c89322ed60bfb0b8031aef26893e58fc407eb9503665c80574685526a64dd1cf60719e84bb15a98b7a0a2d492578aece042c4a9221771d701e7d4c9a56c41551
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-callback-ref@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-use-callback-ref@npm:1.1.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-callback-ref%2F-%2Freact-use-callback-ref-1.1.7.tgz"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/f01838ec379e1001584ad83fccace04d4adf3f724dab6f47917c7f471301365dce5c247c2415b51de75dd9a129be3743851d3ccc7951d430490e3b830718fc99
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-controllable-state@npm:1.3.4":
+  version: 1.3.4
+  resolution: "@radix-ui/react-use-controllable-state@npm:1.3.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-controllable-state%2F-%2Freact-use-controllable-state-1.3.4.tgz"
+  dependencies:
+    "@radix-ui/react-use-effect-event": "npm:0.0.7"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/f2f9a796c149979ad7dbe243619e2bf00d052eb9e4d8311a6e2bb72be4a499093a3d7ef831288620221e2561380068fc89bf1cf194a83e003aa46cfbe7b604d5
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-effect-event@npm:0.0.7":
+  version: 0.0.7
+  resolution: "@radix-ui/react-use-effect-event@npm:0.0.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-effect-event%2F-%2Freact-use-effect-event-0.0.7.tgz"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/5f2f077a0bbc27feee0aca43d8b6d4b5ee1cd47c91ea8bad0fa4ebb8a8aef0791269c1a39afd7466940236adae003d89e2364c8a9862fcefb34a9e95cf435db8
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-escape-keydown@npm:1.1.8":
+  version: 1.1.8
+  resolution: "@radix-ui/react-use-escape-keydown@npm:1.1.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-escape-keydown%2F-%2Freact-use-escape-keydown-1.1.8.tgz"
+  dependencies:
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/68420e3367ab9eb6ad3cf52331b51006103c1812a10088004bff5f2765c0f4b23e06f0abbc5eb1f0ec902a1b2751a36725e874928620d23d01a692d5de799416
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-is-hydrated@npm:0.1.5":
+  version: 0.1.5
+  resolution: "@radix-ui/react-use-is-hydrated@npm:0.1.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-is-hydrated%2F-%2Freact-use-is-hydrated-0.1.5.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/1c1f56ae33228c94e5d511ab03b75eb438f688d7893c1162179e9aa861636f3646a57ea8138310bbf20ba47b37ac35617877e99879142ac056ad3f1ab267c69c
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-layout-effect@npm:1.1.6":
+  version: 1.1.6
+  resolution: "@radix-ui/react-use-layout-effect@npm:1.1.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-layout-effect%2F-%2Freact-use-layout-effect-1.1.6.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/1892e019a20edf181f459cd3f6de89bcc935e77c5bb2f97300970c28ab82e306419748a1571fc29936c6524a0ba8be42d3d0e56108a000f72b29e5636a718d3b
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-previous@npm:1.1.6":
+  version: 1.1.6
+  resolution: "@radix-ui/react-use-previous@npm:1.1.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-previous%2F-%2Freact-use-previous-1.1.6.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/e701150ca4d0dc625d39d0fb2e51e81c3f0db49779aff054a92dae1d4f507ad1907467883172d203d5282f31c9cccc86b7ed4130737da691db3822a898d25c76
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-size@npm:1.1.8":
+  version: 1.1.8
+  resolution: "@radix-ui/react-use-size@npm:1.1.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-use-size%2F-%2Freact-use-size-1.1.8.tgz"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/1341f961917a2674be7ab357f7c15312c48191b04bb820c3221bab90535092d4f39cd661bf2c5acbb069d9b2b986ee553435067440948f4c6bd7a8fbabb7a427
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-visually-hidden@npm:1.2.17":
+  version: 1.2.17
+  resolution: "@radix-ui/react-visually-hidden@npm:1.2.17::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Freact-visually-hidden%2F-%2Freact-visually-hidden-1.2.17.tgz"
+  dependencies:
+    "@radix-ui/react-primitive": "npm:2.2.4"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/767b887a04cdbc408084bae0b85b6e55d4906c82bcc4ebe3dc4de7da82755760dc2defb2e0001165538076814c1d57cc5854d2549f5401c1e2a52873d6e2b874
+  languageName: node
+  linkType: hard
+
+"@radix-ui/utils@npm:0.0.6":
+  version: 0.0.6
+  resolution: "@radix-ui/utils@npm:0.0.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40radix-ui%2Futils%2F-%2Futils-0.0.6.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10c0/b15c80c301912937fbd06b05589ac4002e9abb4ba596f408253873f1d1223b3846e35e38eedd7c9bc91309c9eef450fca000ce2b6923689fc2ef9af9f388e740
+  languageName: node
+  linkType: hard
+
+"@swc/helpers@npm:0.5.24":
   version: 0.5.24
   resolution: "@swc/helpers@npm:0.5.24::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40swc%2Fhelpers%2F-%2Fhelpers-0.5.24.tgz"
   checksum: 10c0/f982741dae2aa3bf0aad07d547d57bfca31beb2dae34c0008317c08ddf4e0e61fc6778d78b5e0f675e8be9a66520254aedadba75aede0953d720208b9b25e76c
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/node@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/node@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Fnode%2F-%2Fnode-4.3.5.tgz"
+  dependencies:
+    "@jridgewell/remapping": "npm:^2.3.5"
+    enhanced-resolve: "npm:^5.24.5"
+    jiti: "npm:^2.7.0"
+    lightningcss: "npm:1.33.0"
+    magic-string: "npm:^1.1.0"
+    source-map-js: "npm:^1.2.1"
+    tailwindcss: "npm:4.3.5"
+  checksum: 10c0/f5c53a990c9b7c7c79cc65a1d005493df59e34491a277c39dcfddc3654393070d1cd7b0eca4e87d8abdc1c8e5701fba1b2991e8d9af34dbd6cbfdd09f0eea4a4
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-android-arm64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-android-arm64@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-android-arm64%2F-%2Foxide-android-arm64-4.3.5.tgz"
+  conditions: os=android & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-darwin-arm64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-darwin-arm64@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-darwin-arm64%2F-%2Foxide-darwin-arm64-4.3.5.tgz"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-darwin-x64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-darwin-x64@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-darwin-x64%2F-%2Foxide-darwin-x64-4.3.5.tgz"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-freebsd-x64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-freebsd-x64@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-freebsd-x64%2F-%2Foxide-freebsd-x64-4.3.5.tgz"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm-gnueabihf@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm-gnueabihf@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-linux-arm-gnueabihf%2F-%2Foxide-linux-arm-gnueabihf-4.3.5.tgz"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm64-gnu@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm64-gnu@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-linux-arm64-gnu%2F-%2Foxide-linux-arm64-gnu-4.3.5.tgz"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm64-musl@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm64-musl@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-linux-arm64-musl%2F-%2Foxide-linux-arm64-musl-4.3.5.tgz"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-x64-gnu@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-x64-gnu@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-linux-x64-gnu%2F-%2Foxide-linux-x64-gnu-4.3.5.tgz"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-x64-musl@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-x64-musl@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-linux-x64-musl%2F-%2Foxide-linux-x64-musl-4.3.5.tgz"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-wasm32-wasi@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-wasm32-wasi@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-wasm32-wasi%2F-%2Foxide-wasm32-wasi-4.3.5.tgz"
+  dependencies:
+    "@emnapi/core": "npm:^1.11.3"
+    "@emnapi/runtime": "npm:^1.11.3"
+    "@emnapi/wasi-threads": "npm:^1.2.3"
+    "@napi-rs/wasm-runtime": "npm:^1.2.2"
+    "@tybys/wasm-util": "npm:^0.10.3"
+    tslib: "npm:^2.8.1"
+  checksum: 10c0/2665ca791752e436ba6062665633b9d17b7072bfeabf44bc717a7f6d15680af1aa26dc9c39ddda825af07acb733ad96f05eadb88576fa77a2ea6901b05d00d5a
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-win32-arm64-msvc@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-win32-arm64-msvc@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-win32-arm64-msvc%2F-%2Foxide-win32-arm64-msvc-4.3.5.tgz"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-win32-x64-msvc@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-win32-x64-msvc@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide-win32-x64-msvc%2F-%2Foxide-win32-x64-msvc-4.3.5.tgz"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Foxide%2F-%2Foxide-4.3.5.tgz"
+  dependencies:
+    "@tailwindcss/oxide-android-arm64": "npm:4.3.5"
+    "@tailwindcss/oxide-darwin-arm64": "npm:4.3.5"
+    "@tailwindcss/oxide-darwin-x64": "npm:4.3.5"
+    "@tailwindcss/oxide-freebsd-x64": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm-gnueabihf": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm64-gnu": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm64-musl": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-x64-gnu": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-x64-musl": "npm:4.3.5"
+    "@tailwindcss/oxide-wasm32-wasi": "npm:4.3.5"
+    "@tailwindcss/oxide-win32-arm64-msvc": "npm:4.3.5"
+    "@tailwindcss/oxide-win32-x64-msvc": "npm:4.3.5"
+  dependenciesMeta:
+    "@tailwindcss/oxide-android-arm64":
+      optional: true
+    "@tailwindcss/oxide-darwin-arm64":
+      optional: true
+    "@tailwindcss/oxide-darwin-x64":
+      optional: true
+    "@tailwindcss/oxide-freebsd-x64":
+      optional: true
+    "@tailwindcss/oxide-linux-arm-gnueabihf":
+      optional: true
+    "@tailwindcss/oxide-linux-arm64-gnu":
+      optional: true
+    "@tailwindcss/oxide-linux-arm64-musl":
+      optional: true
+    "@tailwindcss/oxide-linux-x64-gnu":
+      optional: true
+    "@tailwindcss/oxide-linux-x64-musl":
+      optional: true
+    "@tailwindcss/oxide-wasm32-wasi":
+      optional: true
+    "@tailwindcss/oxide-win32-arm64-msvc":
+      optional: true
+    "@tailwindcss/oxide-win32-x64-msvc":
+      optional: true
+  checksum: 10c0/eda2c7787fe4e4226656cd8c4800662cc47ab431f9c0ecd85dc11bdd0301aab6f4ddb8c4d5a81d3b2c0ae80d50f67db66deb5d68e2fb0bd556c337a03f6c56a1
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/postcss@npm:^4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/postcss@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tailwindcss%2Fpostcss%2F-%2Fpostcss-4.3.5.tgz"
+  dependencies:
+    "@alloc/quick-lru": "npm:^5.2.0"
+    "@tailwindcss/node": "npm:4.3.5"
+    "@tailwindcss/oxide": "npm:4.3.5"
+    postcss: "npm:^8.5.25"
+    tailwindcss: "npm:4.3.5"
+  checksum: 10c0/fe739b6cc968c05b9a22ba4e56f2f0ca3c71398804afdd0023645eb23ef974c10089e4032f0ad682830a9ba9e0021173790a81a88e6681f89f6612429626c2a8
+  languageName: node
+  linkType: hard
+
+"@tybys/wasm-util@npm:^0.10.3":
+  version: 0.10.5
+  resolution: "@tybys/wasm-util@npm:0.10.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tybys%2Fwasm-util%2F-%2Fwasm-util-0.10.5.tgz"
+  dependencies:
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/3734c712e0ccc926f319b8965b93208def4e5faaf0124bb5ae540d9919ebfd28a7183d72792a5b002b01e05b0e8c71c78d9432732dbc7f3f2b1de0c407d85e9a
+  languageName: node
+  linkType: hard
+
+"@tybys/wasm-util@npm:^0.11.0":
+  version: 0.11.3
+  resolution: "@tybys/wasm-util@npm:0.11.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40tybys%2Fwasm-util%2F-%2Fwasm-util-0.11.3.tgz"
+  checksum: 10c0/a77bfa7ff37cf1473e985a7a5dbcbeb589eff26fa8fa2b51b171831b392016858ea8091e147d65f3e0c18f187a287648abbf1a1ad375fbc05c169c24f62ea9d7
   languageName: node
   linkType: hard
 
@@ -2325,10 +2283,35 @@ __metadata:
   languageName: node
   linkType: hard
 
+"class-variance-authority@npm:^0.7.1":
+  version: 0.7.1
+  resolution: "class-variance-authority@npm:0.7.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fclass-variance-authority%2F-%2Fclass-variance-authority-0.7.1.tgz"
+  dependencies:
+    clsx: "npm:^2.1.1"
+  checksum: 10c0/0f438cea22131808b99272de0fa933c2532d5659773bfec0c583de7b3f038378996d3350683426b8e9c74a6286699382106d71fbec52f0dd5fbb191792cccb5b
+  languageName: node
+  linkType: hard
+
 "client-only@npm:0.0.1":
   version: 0.0.1
   resolution: "client-only@npm:0.0.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fclient-only%2F-%2Fclient-only-0.0.1.tgz"
   checksum: 10c0/9d6cfd0c19e1c96a434605added99dff48482152af791ec4172fb912a71cff9027ff174efd8cdb2160cc7f377543e0537ffc462d4f279bc4701de3f2a3c4b358
+  languageName: node
+  linkType: hard
+
+"clsx@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "clsx@npm:2.1.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fclsx%2F-%2Fclsx-2.1.1.tgz"
+  checksum: 10c0/c4c8eb865f8c82baab07e71bfa8897c73454881c4f99d6bc81585aecd7c441746c1399d08363dc096c550cceaf97bd4ce1e8854e1771e9998d9f94c4fe075839
+  languageName: node
+  linkType: hard
+
+"cn@npm:^0.5.2":
+  version: 0.5.2
+  resolution: "cn@npm:0.5.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fcn%2F-%2Fcn-0.5.2.tgz"
+  bin:
+    cn: ./bin/cn.mjs
+  checksum: 10c0/8ace6457ae6094658f75c6795ad1ce73f4bd75e0134cc93a1d3514d83b1be1ab1bb75eba8c295b27302cf9a5dff6582ac105870e862aa2af2205b52a9371a353
   languageName: node
   linkType: hard
 
@@ -2354,42 +2337,48 @@ __metadata:
   languageName: node
   linkType: hard
 
-"csstype@npm:^3.2.2, csstype@npm:^3.2.3":
+"csstype@npm:^3.2.2":
   version: 3.2.4
   resolution: "csstype@npm:3.2.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fcsstype%2F-%2Fcsstype-3.2.4.tgz"
   checksum: 10c0/29568f520e1e47b2e6e88e2cffe3b5369f08c1245c73e69595623cafb38816bd353387e0d665ce4330cfe2c9244f2a4671abe761cbd0b535bc27fab12b6b8a25
   languageName: node
   linkType: hard
 
-"detect-libc@npm:^2.1.2":
+"detect-libc@npm:^2.0.3, detect-libc@npm:^2.1.2":
   version: 2.1.2
   resolution: "detect-libc@npm:2.1.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fdetect-libc%2F-%2Fdetect-libc-2.1.2.tgz"
   checksum: 10c0/acc675c29a5649fa1fb6e255f993b8ee829e510b6b56b0910666949c80c364738833417d0edb5f90e4e46be17228b0f2b66a010513984e18b15deeeac49369c4
   languageName: node
   linkType: hard
 
-"embla-carousel-autoplay@npm:^8.5.1":
-  version: 8.6.0
-  resolution: "embla-carousel-autoplay@npm:8.6.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fembla-carousel-autoplay%2F-%2Fembla-carousel-autoplay-8.6.0.tgz"
-  peerDependencies:
-    embla-carousel: 8.6.0
-  checksum: 10c0/d7e5cb79c1474b3d27621302e63dedf783a281ae0464b21b87183d58103f938d22be9f6a4735de4b1b19806606006da43f6151497df91c3edbbc99a4dae4a94f
+"detect-node-es@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "detect-node-es@npm:1.1.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fdetect-node-es%2F-%2Fdetect-node-es-1.1.0.tgz"
+  checksum: 10c0/e562f00de23f10c27d7119e1af0e7388407eb4b06596a25f6d79a360094a109ff285de317f02b090faae093d314cf6e73ac3214f8a5bb3a0def5bece94557fbe
   languageName: node
   linkType: hard
 
-"embla-carousel-fade@npm:^8.5.1":
-  version: 8.6.0
-  resolution: "embla-carousel-fade@npm:8.6.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fembla-carousel-fade%2F-%2Fembla-carousel-fade-8.6.0.tgz"
-  peerDependencies:
-    embla-carousel: 8.6.0
-  checksum: 10c0/00b44b6bd8df7d6854c7ca00e46a25996d58904c790043067e85210b29972fe0a602f0d36e98a27043fd92c229d9f46069be178b8462b7fcedfe13b14d3009b5
+"enhanced-resolve@npm:^5.24.5":
+  version: 5.27.3
+  resolution: "enhanced-resolve@npm:5.27.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fenhanced-resolve%2F-%2Fenhanced-resolve-5.27.3.tgz"
+  dependencies:
+    graceful-fs: "npm:^4.2.4"
+    tapable: "npm:^2.3.3"
+  checksum: 10c0/6eb5548c36ce22557ff30a1f59cd78cb8c72e98cc64f61fc93e360d772b004dbd84d73ae4b32da9583527be0dfe8385d01cedd55819891b616aa06108fdbcbea
   languageName: node
   linkType: hard
 
-"embla-carousel@npm:^8.5.1":
-  version: 8.6.0
-  resolution: "embla-carousel@npm:8.6.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fembla-carousel%2F-%2Fembla-carousel-8.6.0.tgz"
-  checksum: 10c0/f4c598e7be28b70340d31ffd2bebb2472db370b0c81d9b089bf9555cf618695f35dc4a0694565c994c9ab972731123063f945aa09ff485df0df761d79c6a08ef
+"get-nonce@npm:^1.0.0":
+  version: 1.0.1
+  resolution: "get-nonce@npm:1.0.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fget-nonce%2F-%2Fget-nonce-1.0.1.tgz"
+  checksum: 10c0/2d7df55279060bf0568549e1ffc9b84bc32a32b7541675ca092dce56317cdd1a59a98dcc4072c9f6a980779440139a3221d7486f52c488e69dc0fd27b1efb162
+  languageName: node
+  linkType: hard
+
+"graceful-fs@npm:^4.2.4":
+  version: 4.2.12
+  resolution: "graceful-fs@npm:4.2.12::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fgraceful-fs%2F-%2Fgraceful-fs-4.2.12.tgz"
+  checksum: 10c0/a4e2ccd9fe7ed384ed0d466363028978c1b1537f0719db826dfa6a850abd8fc418596f14d9a9609f830ba8137df3da1acc1132a6afd635d8633fbe53530c3e6d
   languageName: node
   linkType: hard
 
@@ -2399,19 +2388,34 @@ __metadata:
   dependencies:
     "@codemirror/lang-json": "npm:^6.0.2"
     "@codemirror/language": "npm:^6.13.1"
-    "@fluentui/react-components": "npm:^9.68.0"
-    "@fluentui/react-icons": "npm:^2.0.0"
+    "@codemirror/search": "npm:^6.7.3"
+    "@tailwindcss/postcss": "npm:^4.3.5"
     "@types/node": "npm:^24.0.0"
     "@types/react": "npm:^19.1.0"
     "@types/react-dom": "npm:^19.1.0"
     "@uiw/react-codemirror": "npm:^4.25.14"
+    class-variance-authority: "npm:^0.7.1"
+    cn: "npm:^0.5.2"
     jsonc-parser: "npm:^3.3.1"
+    lucide-react: "npm:^1.96.0"
     next: "npm:^16.5.2"
+    radix-ui: "npm:^1.9.1"
     react: "npm:^19.1.0"
     react-dom: "npm:^19.1.0"
+    tailwindcss: "npm:^4.3.5"
+    tw-animate-css: "npm:^1.5.0"
     typescript: "npm:^5.9.0"
   languageName: unknown
   linkType: soft
+
+"jiti@npm:^2.7.0":
+  version: 2.7.0
+  resolution: "jiti@npm:2.7.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fjiti%2F-%2Fjiti-2.7.0.tgz"
+  bin:
+    jiti: ./lib/jiti-cli.mjs
+  checksum: 10c0/1b1e2310a490dce1aeea3da5f5dfe18273516c20ce48be2e98eb8ea452d5f3dcc8fd0cfd6d28b4052a24c5dbab6e3089b2d7e79f0bce7915b10d750929563c42
+  languageName: node
+  linkType: hard
 
 "jsonc-parser@npm:^3.3.1":
   version: 3.3.1
@@ -2420,14 +2424,149 @@ __metadata:
   languageName: node
   linkType: hard
 
-"keyborg@npm:^3.498.0":
-  version: 3.498.0
-  resolution: "keyborg@npm:3.498.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fkeyborg%2F-%2Fkeyborg-3.498.0.tgz"
-  checksum: 10c0/aae11064f664d28b006c026f9470d89b32e08dbdf5cb07cbcc43e7733c17666e0a50ff5b3936787e1dd7928776a8d3381308c7a7970f181b89827b5dee5c9535
+"lightningcss-android-arm64@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-android-arm64@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-android-arm64%2F-%2Flightningcss-android-arm64-1.33.0.tgz"
+  conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"nanoid@npm:^3.3.16":
+"lightningcss-darwin-arm64@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-darwin-arm64@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-darwin-arm64%2F-%2Flightningcss-darwin-arm64-1.33.0.tgz"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"lightningcss-darwin-x64@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-darwin-x64@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-darwin-x64%2F-%2Flightningcss-darwin-x64-1.33.0.tgz"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"lightningcss-freebsd-x64@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-freebsd-x64@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-freebsd-x64%2F-%2Flightningcss-freebsd-x64-1.33.0.tgz"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"lightningcss-linux-arm-gnueabihf@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-linux-arm-gnueabihf@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-linux-arm-gnueabihf%2F-%2Flightningcss-linux-arm-gnueabihf-1.33.0.tgz"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"lightningcss-linux-arm64-gnu@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-linux-arm64-gnu@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-linux-arm64-gnu%2F-%2Flightningcss-linux-arm64-gnu-1.33.0.tgz"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"lightningcss-linux-arm64-musl@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-linux-arm64-musl@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-linux-arm64-musl%2F-%2Flightningcss-linux-arm64-musl-1.33.0.tgz"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"lightningcss-linux-x64-gnu@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-linux-x64-gnu@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-linux-x64-gnu%2F-%2Flightningcss-linux-x64-gnu-1.33.0.tgz"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"lightningcss-linux-x64-musl@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-linux-x64-musl@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-linux-x64-musl%2F-%2Flightningcss-linux-x64-musl-1.33.0.tgz"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"lightningcss-win32-arm64-msvc@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-win32-arm64-msvc@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-win32-arm64-msvc%2F-%2Flightningcss-win32-arm64-msvc-1.33.0.tgz"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"lightningcss-win32-x64-msvc@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss-win32-x64-msvc@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss-win32-x64-msvc%2F-%2Flightningcss-win32-x64-msvc-1.33.0.tgz"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"lightningcss@npm:1.33.0":
+  version: 1.33.0
+  resolution: "lightningcss@npm:1.33.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flightningcss%2F-%2Flightningcss-1.33.0.tgz"
+  dependencies:
+    detect-libc: "npm:^2.0.3"
+    lightningcss-android-arm64: "npm:1.33.0"
+    lightningcss-darwin-arm64: "npm:1.33.0"
+    lightningcss-darwin-x64: "npm:1.33.0"
+    lightningcss-freebsd-x64: "npm:1.33.0"
+    lightningcss-linux-arm-gnueabihf: "npm:1.33.0"
+    lightningcss-linux-arm64-gnu: "npm:1.33.0"
+    lightningcss-linux-arm64-musl: "npm:1.33.0"
+    lightningcss-linux-x64-gnu: "npm:1.33.0"
+    lightningcss-linux-x64-musl: "npm:1.33.0"
+    lightningcss-win32-arm64-msvc: "npm:1.33.0"
+    lightningcss-win32-x64-msvc: "npm:1.33.0"
+  dependenciesMeta:
+    lightningcss-android-arm64:
+      optional: true
+    lightningcss-darwin-arm64:
+      optional: true
+    lightningcss-darwin-x64:
+      optional: true
+    lightningcss-freebsd-x64:
+      optional: true
+    lightningcss-linux-arm-gnueabihf:
+      optional: true
+    lightningcss-linux-arm64-gnu:
+      optional: true
+    lightningcss-linux-arm64-musl:
+      optional: true
+    lightningcss-linux-x64-gnu:
+      optional: true
+    lightningcss-linux-x64-musl:
+      optional: true
+    lightningcss-win32-arm64-msvc:
+      optional: true
+    lightningcss-win32-x64-msvc:
+      optional: true
+  checksum: 10c0/ce1f8279fbae636dbf37fa6e7385d5f98ed881d72af3362f24afbd4685e19c1fcdfecf17e5dd77f2ebee3d0c23ade276230d85842d07292229a2cffba8ff20a3
+  languageName: node
+  linkType: hard
+
+"lucide-react@npm:^1.96.0":
+  version: 1.96.0
+  resolution: "lucide-react@npm:1.96.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Flucide-react%2F-%2Flucide-react-1.96.0.tgz"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/91c6a502faab2f5c74516feab32cbc6caecb6bafb2b9a53d0366dfb0b8ed02170d9c237c8270f136eaf7ccfe56754c6354c115b7ede9a22e6b0e76d0ebb30374
+  languageName: node
+  linkType: hard
+
+"magic-string@npm:^1.1.0":
+  version: 1.5.3
+  resolution: "magic-string@npm:1.5.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fmagic-string%2F-%2Fmagic-string-1.5.3.tgz"
+  dependencies:
+    "@jridgewell/sourcemap-codec": "npm:^1.6.0"
+  checksum: 10c0/7c43a8fdd2c94741d97819e4b314b0062b797e232fffa0b899125609f56e969c6644980ad086838f581f2bafa7b87b601dac92978b1f78513febf782de5effe5
+  languageName: node
+  linkType: hard
+
+"nanoid@npm:^3.3.16, nanoid@npm:^3.3.20":
   version: 3.3.20
   resolution: "nanoid@npm:3.3.20::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fnanoid%2F-%2Fnanoid-3.3.20.tgz"
   bin:
@@ -2515,6 +2654,90 @@ __metadata:
   languageName: node
   linkType: hard
 
+"postcss@npm:^8.5.25":
+  version: 8.5.35
+  resolution: "postcss@npm:8.5.35::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fpostcss%2F-%2Fpostcss-8.5.35.tgz"
+  dependencies:
+    nanoid: "npm:^3.3.20"
+    picocolors: "npm:^1.1.1"
+    source-map-js: "npm:^1.3.0"
+  checksum: 10c0/18ccb23e09799740b784e8ed2d17c0a925f5f200b333da39527b6d97ffeac062eff782215c4421f38cfa7b9d1bc7fbe3e9a7a4f211429e62dd6b3b245d95f70a
+  languageName: node
+  linkType: hard
+
+"radix-ui@npm:^1.9.1":
+  version: 1.9.1
+  resolution: "radix-ui@npm:1.9.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fradix-ui%2F-%2Fradix-ui-1.9.1.tgz"
+  dependencies:
+    "@radix-ui/react-accessible-icon": "npm:1.2.5"
+    "@radix-ui/react-accordion": "npm:1.3.6"
+    "@radix-ui/react-alert-dialog": "npm:1.2.6"
+    "@radix-ui/react-arrow": "npm:1.1.21"
+    "@radix-ui/react-aspect-ratio": "npm:1.2.4"
+    "@radix-ui/react-avatar": "npm:1.3.5"
+    "@radix-ui/react-checkbox": "npm:1.4.6"
+    "@radix-ui/react-collapsible": "npm:1.2.6"
+    "@radix-ui/react-collection": "npm:1.2.4"
+    "@radix-ui/react-compose-refs": "npm:1.1.7"
+    "@radix-ui/react-context": "npm:1.3.2"
+    "@radix-ui/react-context-menu": "npm:2.5.1"
+    "@radix-ui/react-dialog": "npm:1.3.6"
+    "@radix-ui/react-direction": "npm:1.2.2"
+    "@radix-ui/react-dismissable-layer": "npm:1.2.5"
+    "@radix-ui/react-dropdown-menu": "npm:2.3.1"
+    "@radix-ui/react-focus-guards": "npm:1.2.2"
+    "@radix-ui/react-focus-scope": "npm:1.3.5"
+    "@radix-ui/react-form": "npm:0.3.5"
+    "@radix-ui/react-hover-card": "npm:1.3.1"
+    "@radix-ui/react-label": "npm:2.1.21"
+    "@radix-ui/react-menu": "npm:2.3.1"
+    "@radix-ui/react-menubar": "npm:1.3.1"
+    "@radix-ui/react-navigation-menu": "npm:1.4.6"
+    "@radix-ui/react-one-time-password-field": "npm:0.2.6"
+    "@radix-ui/react-password-toggle-field": "npm:0.2.6"
+    "@radix-ui/react-popover": "npm:1.4.1"
+    "@radix-ui/react-popper": "npm:1.5.1"
+    "@radix-ui/react-portal": "npm:1.3.1"
+    "@radix-ui/react-presence": "npm:1.1.15"
+    "@radix-ui/react-primitive": "npm:2.2.4"
+    "@radix-ui/react-progress": "npm:1.2.5"
+    "@radix-ui/react-radio-group": "npm:1.5.6"
+    "@radix-ui/react-roving-focus": "npm:1.2.6"
+    "@radix-ui/react-scroll-area": "npm:1.4.5"
+    "@radix-ui/react-select": "npm:2.5.1"
+    "@radix-ui/react-separator": "npm:1.2.4"
+    "@radix-ui/react-slider": "npm:1.7.1"
+    "@radix-ui/react-slot": "npm:1.5.4"
+    "@radix-ui/react-switch": "npm:1.4.6"
+    "@radix-ui/react-tabs": "npm:1.2.6"
+    "@radix-ui/react-toast": "npm:1.3.6"
+    "@radix-ui/react-toggle": "npm:1.2.5"
+    "@radix-ui/react-toggle-group": "npm:1.2.6"
+    "@radix-ui/react-toolbar": "npm:1.2.6"
+    "@radix-ui/react-tooltip": "npm:1.5.1"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.7"
+    "@radix-ui/react-use-controllable-state": "npm:1.3.4"
+    "@radix-ui/react-use-effect-event": "npm:0.0.7"
+    "@radix-ui/react-use-escape-keydown": "npm:1.1.8"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.5"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.6"
+    "@radix-ui/react-use-size": "npm:1.1.8"
+    "@radix-ui/react-visually-hidden": "npm:1.2.17"
+    "@radix-ui/utils": "npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/ca8847f9b8368219b04930b6fb8076dd3c69faef72378541985303192fec4289af7cb5d5702ba9e8dfc6b0b78a84dfc3aa26a03d03fc7a5cbf75bf03fc540809
+  languageName: node
+  linkType: hard
+
 "react-dom@npm:^19.1.0":
   version: 19.3.1
   resolution: "react-dom@npm:19.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Freact-dom%2F-%2Freact-dom-19.3.1.tgz"
@@ -2526,19 +2749,61 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-remove-scroll-bar@npm:^2.3.7":
+  version: 2.3.9
+  resolution: "react-remove-scroll-bar@npm:2.3.9::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Freact-remove-scroll-bar%2F-%2Freact-remove-scroll-bar-2.3.9.tgz"
+  dependencies:
+    react-style-singleton: "npm:^2.2.2"
+    tslib: "npm:^2.0.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/4472c5d5f90be66a2ca421be9de8566c23b04caf8967b8955e27ce76c1353ed6951bdfc745786758fdf8fd6c239ca59eff1a32ecf738682c7bd3741d4974b099
+  languageName: node
+  linkType: hard
+
+"react-remove-scroll@npm:^2.7.2":
+  version: 2.7.2
+  resolution: "react-remove-scroll@npm:2.7.2::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Freact-remove-scroll%2F-%2Freact-remove-scroll-2.7.2.tgz"
+  dependencies:
+    react-remove-scroll-bar: "npm:^2.3.7"
+    react-style-singleton: "npm:^2.2.3"
+    tslib: "npm:^2.1.0"
+    use-callback-ref: "npm:^1.3.3"
+    use-sidecar: "npm:^1.1.3"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/b5f3315bead75e72853f492c0b51ba8fb4fa09a4534d7fc42d6fcd59ca3e047cf213279ffc1e35b337e314ef5a04cb2b12544c85e0078802271731c27c09e5aa
+  languageName: node
+  linkType: hard
+
+"react-style-singleton@npm:^2.2.2, react-style-singleton@npm:^2.2.3":
+  version: 2.2.3
+  resolution: "react-style-singleton@npm:2.2.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Freact-style-singleton%2F-%2Freact-style-singleton-2.2.3.tgz"
+  dependencies:
+    get-nonce: "npm:^1.0.0"
+    tslib: "npm:^2.0.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/841938ff16d16a6b76895f4cb2e1fea957e5fe3b30febbf03a54892dae1c9153f2383e231dea0b3ba41192ad2f2849448fa859caccd288943bce32639e971bee
+  languageName: node
+  linkType: hard
+
 "react@npm:^19.1.0":
   version: 19.3.1
   resolution: "react@npm:19.3.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Freact%2F-%2Freact-19.3.1.tgz"
   checksum: 10c0/f0ed036d1223562c09c8347858ca712733ea6e27a30db709ee9c3f3f176d3e9e767afce735d59956addf3d030102e256bba82dea635fc1bdb0e01107e98fef10
-  languageName: node
-  linkType: hard
-
-"rtl-css-js@npm:^1.16.1":
-  version: 1.16.1
-  resolution: "rtl-css-js@npm:1.16.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Frtl-css-js%2F-%2Frtl-css-js-1.16.1.tgz"
-  dependencies:
-    "@babel/runtime": "npm:^7.1.2"
-  checksum: 10c0/4b81ef50e50c97455d61c9bb576e2892651c79bac5d0c52b4123ebb9d6a2c5144590a79c9db0a3212a81b4eb83bf317e03637220f20b387a37b96cbac324d3d2
   languageName: node
   linkType: hard
 
@@ -2648,7 +2913,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"source-map-js@npm:^1.2.1":
+"source-map-js@npm:^1.2.1, source-map-js@npm:^1.3.0":
   version: 1.3.0
   resolution: "source-map-js@npm:1.3.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fsource-map-js%2F-%2Fsource-map-js-1.3.0.tgz"
   checksum: 10c0/c74634dba914a96d6da21a7adb0a9830f5c42d23e9f63ab7d07d13c1668ea152544ae5ea84de0b111e8c7f1830beb6293587c5649c7e896cb06743b23aba4545
@@ -2678,27 +2943,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stylis@npm:^4.4.0":
-  version: 4.4.0
-  resolution: "stylis@npm:4.4.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fstylis%2F-%2Fstylis-4.4.0.tgz"
-  checksum: 10c0/259be096d90dfbfe903c8656dcb7591e52a421e577e950ef42ebd9ca02f387623a1165dd08761492fb6e92a7a562d62a53a694a10b0a2f6dcd7a0db107b4bf55
+"tailwindcss@npm:4.3.5, tailwindcss@npm:^4.3.5":
+  version: 4.3.5
+  resolution: "tailwindcss@npm:4.3.5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Ftailwindcss%2F-%2Ftailwindcss-4.3.5.tgz"
+  checksum: 10c0/a02a1759cc3aaad5d9b5da7919bc2d5570432960e0f933be752185ced814fc8a193885effd9628bc3067c81552c13293e469b8e46e5a43b148dbfc97f00b5994
   languageName: node
   linkType: hard
 
-"tabster@npm:^8.8.1":
-  version: 8.9.0
-  resolution: "tabster@npm:8.9.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Ftabster%2F-%2Ftabster-8.9.0.tgz"
-  dependencies:
-    keyborg: "npm:^3.498.0"
-    tslib: "npm:^2.9.1"
-  checksum: 10c0/2ac4373d99e4cd3ea8bd1768a8049e0f4e1eec4c9b87edaa5bd00d353dc4e9f59978425a4cecf7fd006fc9d0af81c1fe4d288da56c33fd99e3ca2a2f37aff00f
+"tapable@npm:^2.3.3":
+  version: 2.3.6
+  resolution: "tapable@npm:2.3.6::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Ftapable%2F-%2Ftapable-2.3.6.tgz"
+  checksum: 10c0/68452c4d7aa5c43d7fca2e6ae6e34681f6a82aa6f3aaf1ce3d61d56aa1450ee3bd1c3d5d6abb515b498ab1bcb5edc7ef433d016373b55ea6f8f34dabab34064a
   languageName: node
   linkType: hard
 
-"tslib@npm:^2.1.0, tslib@npm:^2.4.0, tslib@npm:^2.9.1":
+"tslib@npm:^2.0.0, tslib@npm:^2.1.0, tslib@npm:^2.4.0, tslib@npm:^2.8.1":
   version: 2.9.1
   resolution: "tslib@npm:2.9.1::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Ftslib%2F-%2Ftslib-2.9.1.tgz"
   checksum: 10c0/8ff46e7a4d19fa62c23483c89cf5ccc3906e742ef6e6d60bd3826b686143b300b4f6f04161cc1cf31a6b11fe70e1058ae4d4e4a108b5c68326d469684736a83c
+  languageName: node
+  linkType: hard
+
+"tw-animate-css@npm:^1.5.0":
+  version: 1.5.0
+  resolution: "tw-animate-css@npm:1.5.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Ftw-animate-css%2F-%2Ftw-animate-css-1.5.0.tgz"
+  checksum: 10c0/27803c835730182d8827d232c8b139af28aa8bcdcfb03c1ac7417ae38e84512568735714979d2da7c5a0ae963d1ccb60688df1f7c81a4b6588131e824a07b98d
   languageName: node
   linkType: hard
 
@@ -2729,12 +2998,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"use-sync-external-store@npm:^1.4.0":
-  version: 1.7.0
-  resolution: "use-sync-external-store@npm:1.7.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fuse-sync-external-store%2F-%2Fuse-sync-external-store-1.7.0.tgz"
+"use-callback-ref@npm:^1.3.3":
+  version: 1.3.3
+  resolution: "use-callback-ref@npm:1.3.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fuse-callback-ref%2F-%2Fuse-callback-ref-1.3.3.tgz"
+  dependencies:
+    tslib: "npm:^2.0.0"
   peerDependencies:
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/6bae7cb778ce611131ec830c4e469fbc2872acefc25d2e4cf1c28b8628690689770742a9f2f0642c95134f9c77041fee60f0352f81ca43f96643b0ed01774726
+    "@types/react": "*"
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/f887488c6e6075cdad4962979da1714b217bcb1ee009a9e57ce9a844bcfc4c3a99e93983dfc2e5af9e0913824d24e730090ff255e902c516dcb58d2d3837e01c
+  languageName: node
+  linkType: hard
+
+"use-sidecar@npm:^1.1.3":
+  version: 1.1.3
+  resolution: "use-sidecar@npm:1.1.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fuse-sidecar%2F-%2Fuse-sidecar-1.1.3.tgz"
+  dependencies:
+    detect-node-es: "npm:^1.1.0"
+    tslib: "npm:^2.0.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/161599bf921cfaa41c85d2b01c871975ee99260f3e874c2d41c05890d41170297bdcf314bc5185e7a700de2034ac5b888e3efc8e9f35724f4918f53538d717c9
   languageName: node
   linkType: hard
 

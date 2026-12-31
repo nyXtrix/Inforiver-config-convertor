@@ -1,23 +1,46 @@
-import { Button, FluentProvider, Tooltip, webDarkTheme } from '@fluentui/react-components';
-import { QuestionCircleRegular, SettingsRegular } from '@fluentui/react-icons';
-import { useEffect, useState } from 'react';
-import { AppLayout } from './components/layout/AppLayout';
-import strings from './constant/en-us.json';
-import { ConfigConverter } from './features/config-converter/ConfigConverter';
-import { OnboardingTour } from './features/onboarding/OnboardingTour';
-import { SettingsDialog } from './features/settings/SettingsDialog';
-import { defaultAppSettings, loadSettings, saveSettings } from './lib/utils/settingsStorage';
-import { useAppTheme } from './lib/utils/appTheme';
-import { isTourCompleted, markTourCompleted } from './lib/utils/tourStorage';
-import { useAppStyles } from './styles/App.styles';
-import type { AppSettings } from './types/utils.types';
+import { CircleHelpIcon } from 'lucide-react';
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
+import { AppLayout } from '@/components/layout/AppLayout';
+import { IconButton } from '@/components/ui/IconButton';
+import { TooltipProvider } from '@/components/ui/Tooltip';
+import strings from '@/constant/en-us.json';
+import { ConfigConverter } from '@/features/config-converter/ConfigConverter';
+import { OnboardingTour } from '@/features/onboarding/OnboardingTour';
+import { SettingsDialog } from '@/features/settings/SettingsDialog';
+import {
+  defaultAppSettings, isTourCompleted, loadSettings, markTourCompleted, saveSettings,
+  type AppSettings, type ColorScheme, type ThemePreference,
+} from '@/utils/storage';
+
+const darkModeQuery = '(prefers-color-scheme: dark)';
+
+function subscribeToDeviceTheme(onChange: () => void) {
+  const query = window.matchMedia(darkModeQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function isDeviceDark() {
+  return window.matchMedia(darkModeQuery).matches;
+}
+
+function useTheme(preference: ThemePreference): ColorScheme {
+  const isDark = useSyncExternalStore(subscribeToDeviceTheme, isDeviceDark);
+  const deviceTheme = isDark ? 'dark' : 'light';
+  const colorScheme = preference === 'system' ? deviceTheme : preference;
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('dark', colorScheme === 'dark');
+  }, [colorScheme]);
+
+  return colorScheme;
+}
 
 export function App() {
-  const styles = useAppStyles();
   const [settings, setSettings] = useState<AppSettings>(defaultAppSettings);
   const [storageError, setStorageError] = useState('');
   const [isTourOpen, setIsTourOpen] = useState(() => !isTourCompleted());
-  const theme = useAppTheme(settings.theme);
+  const colorScheme = useTheme(settings.theme);
 
   useEffect(() => {
     const loaded = loadSettings();
@@ -25,10 +48,10 @@ export function App() {
     setStorageError(loaded.warning ? strings[loaded.warning] : '');
   }, []);
 
-  function handleSave(next: AppSettings) {
+  function handleSave(newSettings: AppSettings) {
     try {
-      saveSettings(next);
-      setSettings(next);
+      saveSettings(newSettings);
+      setSettings(newSettings);
       setStorageError('');
       return true;
     } catch (error) {
@@ -44,22 +67,16 @@ export function App() {
   }
 
   return (
-    <FluentProvider theme={theme}>
+    <TooltipProvider>
       <AppLayout headerActions={(
-        <div className={styles.headerActions}>
-          <Tooltip content={strings.tourOpen} relationship="label">
-            <Button appearance="subtle" icon={<QuestionCircleRegular />} onClick={() => setIsTourOpen(true)} />
-          </Tooltip>
-          <SettingsDialog settings={settings} storageError={storageError} onSave={handleSave} trigger={(
-            <Tooltip content={strings.settings} relationship="label">
-              <Button appearance="subtle" icon={<SettingsRegular />} />
-            </Tooltip>
-          )} />
-        </div>
+        <>
+          <IconButton label={strings.tourOpen} onClick={() => setIsTourOpen(true)}><CircleHelpIcon /></IconButton>
+          <SettingsDialog settings={settings} storageError={storageError} onSave={handleSave} />
+        </>
       )}>
-        <ConfigConverter colorScheme={theme === webDarkTheme ? 'dark' : 'light'} llmSettings={settings.llm} />
+        <ConfigConverter colorScheme={colorScheme} providerSettings={settings.llm} />
       </AppLayout>
       <OnboardingTour open={isTourOpen} onClose={closeTour} />
-    </FluentProvider>
+    </TooltipProvider>
   );
 }

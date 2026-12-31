@@ -1,66 +1,81 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import strings from '../constant/en-us.json';
-import { combineBriefs, type VisualBrief } from '../services/config/combineBriefs';
-import { prepareConfigs, ConfigInputError } from '../services/config/prepareConfig';
-import { generateMarkdown, LlmRequestError } from '../services/llm/llmService';
-import type { llmProviderSettings } from '../types/llm.types';
+import { generateMarkdown, ModelRequestError } from '../services/llmService';
+import type { ProviderSettings } from '../types/provider.types';
+import type { VisualBrief } from '../types/visual.types';
+import { combineBriefs, ConfigInputError, prepareConfig } from '../utils/config';
 
-export function useMarkdownGeneration(settings: llmProviderSettings) {
-  const controller = useRef<AbortController | null>(null);
+const noProgress = { current: 0, total: 0 };
+
+function getErrorMessage(error: unknown) {
+  if (error instanceof ConfigInputError || error instanceof ModelRequestError) return error.message;
+  console.error(strings.llmUnexpected, error);
+  return strings.llmUnexpected;
+}
+
+function getSkippedMessage(skippedCount: number, briefCount: number) {
+  if (!skippedCount) return '';
+  if (!briefCount) return strings.configUnsupportedVisual;
+  return strings.configUnsupportedVisualsSkipped.replace('{count}', String(skippedCount));
+}
+
+export function useMarkdownGeneration(providerSettings: ProviderSettings) {
+  const currentRun = useRef<AbortController | null>(null);
   const [markdown, setMarkdown] = useState('');
   const [error, setError] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
-  const [progress, setProgress] = useState({ current: 0, total: 0 });
+  const [progress, setProgress] = useState(noProgress);
 
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => () => currentRun.current?.abort(), []);
 
   const cancel = useCallback(() => {
-    controller.current?.abort();
-    controller.current = null;
+    currentRun.current?.abort();
+    currentRun.current = null;
     setIsGenerating(false);
   }, []);
 
-  const generate = useCallback(async (source: string) => {
-    controller.current?.abort();
-    const current = new AbortController();
-    controller.current = current;
+  const generate = useCallback(async (jsonText: string) => {
+    currentRun.current?.abort();
+    const thisRun = new AbortController();
+    currentRun.current = thisRun;
+    // True after Cancel or a newer run
+    const isReplaced = () => currentRun.current !== thisRun;
+
     setMarkdown('');
     setError('');
     setIsGenerating(true);
-    setProgress({ current: 0, total: 0 });
+    setProgress(noProgress);
 
     const briefs: VisualBrief[] = [];
+    let skippedCount = 0;
     try {
-      const configs = prepareConfigs(source);
-      // Each visual is a separate stateless request so one large config never shares a context window.
-      for (const [index, { json, page, pageNumber }] of configs.entries()) {
-        setProgress({ current: index + 1, total: configs.length });
-        briefs.push({ markdown: await generateMarkdown(settings, json, current.signal), page, pageNumber });
-        if (controller.current !== current) return;
+      const visuals = prepareConfig(jsonText);
+      for (const [index, { outline, page, pageNumber }] of visuals.entries()) {
+        setProgress({ current: index + 1, total: visuals.length });
+        const brief = await generateMarkdown(providerSettings, outline, thisRun.signal);
+        if (isReplaced()) return;
+        if (brief === undefined) skippedCount++;
+        else briefs.push({ markdown: brief, page, pageNumber });
       }
       setMarkdown(combineBriefs(briefs));
-    } catch (caught) {
-      if (controller.current !== current) return;
+      setError(getSkippedMessage(skippedCount, briefs.length));
+    } catch (runError) {
+      if (isReplaced()) return;
       setMarkdown(combineBriefs(briefs));
-      if (caught instanceof ConfigInputError || caught instanceof LlmRequestError) {
-        setError(caught.message);
-      } else {
-        console.error(strings.llmUnexpected, caught);
-        setError(strings.llmUnexpected);
-      }
+      setError(getErrorMessage(runError));
     } finally {
-      if (controller.current === current) {
-        controller.current = null;
+      if (!isReplaced()) {
+        currentRun.current = null;
         setIsGenerating(false);
       }
     }
-  }, [settings]);
+  }, [providerSettings]);
 
   const reset = useCallback(() => {
     cancel();
     setMarkdown('');
     setError('');
-    setProgress({ current: 0, total: 0 });
+    setProgress(noProgress);
   }, [cancel]);
 
   return { markdown, error, isGenerating, progress, generate, cancel, reset };

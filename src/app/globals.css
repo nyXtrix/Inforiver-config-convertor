@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '../styles/theme.css';
+@import '../styles/json-editor.css';
+@import '../styles/markdown.css';
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-sm text-foreground;
+  }
+
+  button:not(:disabled),
+  label:has(button:not(:disabled)) {
+    cursor: pointer;
+  }
+}

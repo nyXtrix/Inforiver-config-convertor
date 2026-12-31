@@ -1,75 +1,68 @@
-import {
-  Button, Dialog, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle,
-  Text, Title3, mergeClasses,
-} from '@fluentui/react-components';
-import {
-  ArrowUploadRegular, DismissRegular, DocumentTextRegular, SettingsRegular, SparkleRegular,
-} from '@fluentui/react-icons';
-import { useState, type ReactElement } from 'react';
-import strings from '../../constant/en-us.json';
-import { useOnboardingTourStyles } from '../../styles/OnboardingTour.styles';
-import type { OnboardingTourProps } from '../../types/utils.types';
+import { cn } from 'cn';
+import { FileTextIcon, ListChecksIcon, SettingsIcon, SparklesIcon, UploadIcon, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/Button';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/Dialog';
+import strings from '@/constant/en-us.json';
+import type { OnboardingTourProps } from '@/types/component.types';
 
 interface TourStep {
-  icon: ReactElement;
+  Icon: LucideIcon;
   title: string;
   text: string;
 }
 
 const steps: readonly TourStep[] = [
-  { icon: <SparkleRegular fontSize={32} />, title: strings.tourWelcomeTitle, text: strings.tourWelcomeText },
-  { icon: <ArrowUploadRegular fontSize={32} />, title: strings.tourImportTitle, text: strings.tourImportText },
-  { icon: <SettingsRegular fontSize={32} />, title: strings.tourProviderTitle, text: strings.tourProviderText },
-  { icon: <DocumentTextRegular fontSize={32} />, title: strings.tourConvertTitle, text: strings.tourConvertText },
+  { Icon: SparklesIcon, title: strings.tourWelcomeTitle, text: strings.tourWelcomeText },
+  { Icon: SettingsIcon, title: strings.tourProviderTitle, text: strings.tourProviderText },
+  { Icon: UploadIcon, title: strings.tourImportTitle, text: strings.tourImportText },
+  { Icon: ListChecksIcon, title: strings.tourVisualsTitle, text: strings.tourVisualsText },
+  { Icon: FileTextIcon, title: strings.tourConvertTitle, text: strings.tourConvertText },
 ];
 
 export function OnboardingTour({ open, onClose }: OnboardingTourProps) {
-  const styles = useOnboardingTourStyles();
-  const [index, setIndex] = useState(0);
-  const step = steps[index];
-  const isFirst = index === 0;
-  const isLast = index === steps.length - 1;
+  const [stepIndex, setStepIndex] = useState(0);
+  const { Icon, title, text } = steps[stepIndex];
+  const isFirstStep = stepIndex === 0;
+  const isLastStep = stepIndex === steps.length - 1;
+  const stepCount = strings.tourStepCount
+    .replace('{current}', String(stepIndex + 1))
+    .replace('{total}', String(steps.length));
 
   function close() {
     onClose();
-    setIndex(0);
+    setStepIndex(0);
   }
 
   return (
-    <Dialog open={open} onOpenChange={(_, data) => { if (!data.open) close(); }}>
-      <DialogSurface className={styles.surface} aria-describedby="tour-step-text">
-        <DialogBody>
-          <DialogTitle
-            action={{
-              className: styles.titleAction,
-              children: <Button appearance="subtle" icon={<DismissRegular />} aria-label={strings.tourClose} onClick={close} />,
-            }}
-          >
-            {strings.tourTitle}
-          </DialogTitle>
-          <DialogContent className={styles.content} aria-live="polite">
-            <div className={styles.iconTile} aria-hidden>{step.icon}</div>
-            <Text size={200} weight="semibold" className={styles.stepCount}>
-              {strings.tourStepCount.replace('{current}', String(index + 1)).replace('{total}', String(steps.length))}
-            </Text>
-            <Title3 as="h3" className={styles.stepTitle}>{step.title}</Title3>
-            <Text id="tour-step-text" className={styles.stepText}>{step.text}</Text>
-            <ol className={styles.dots} aria-hidden>
-              {steps.map((item, dotIndex) => (
-                <li key={item.title} className={mergeClasses(styles.dot, dotIndex === index && styles.activeDot)} />
-              ))}
-            </ol>
-          </DialogContent>
-          <DialogActions className={styles.actions} fluid>
-            <Button className={mergeClasses(isFirst && styles.hidden)} disabled={isFirst} onClick={() => setIndex(index - 1)}>
-              {strings.tourBack}
-            </Button>
-            {isLast
-              ? <Button appearance="primary" onClick={close}>{strings.tourComplete}</Button>
-              : <Button appearance="primary" onClick={() => setIndex(index + 1)}>{strings.tourNext}</Button>}
-          </DialogActions>
-        </DialogBody>
-      </DialogSurface>
+    <Dialog open={open} onOpenChange={(isOpen) => { if (!isOpen) close(); }}>
+      <DialogContent className="max-w-130" closeLabel={strings.tourClose} aria-describedby="tour-step-text">
+        <DialogTitle>{strings.tourTitle}</DialogTitle>
+        <div className="grid justify-items-center gap-3 py-3 text-center" aria-live="polite">
+          <div className="grid size-16 place-items-center rounded-full bg-brand-muted text-brand" aria-hidden>
+            <Icon className="size-8" strokeWidth={1.5} />
+          </div>
+          <p className="-mb-2 text-xs font-semibold tracking-wider text-brand uppercase">{stepCount}</p>
+          <h3 className="text-2xl font-semibold">{title}</h3>
+          <p id="tour-step-text" className="max-w-[44ch]">{text}</p>
+          <ol className="flex gap-1" aria-hidden>
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className={cn('size-2 rounded-full bg-input transition-all', index === stepIndex && 'w-5 bg-primary')}
+              />
+            ))}
+          </ol>
+        </div>
+        <div className="flex justify-between">
+          <Button className={cn(isFirstStep && 'invisible')} onClick={() => setStepIndex(stepIndex - 1)}>
+            {strings.tourBack}
+          </Button>
+          {isLastStep
+            ? <Button variant="primary" onClick={close}>{strings.tourComplete}</Button>
+            : <Button variant="primary" onClick={() => setStepIndex(stepIndex + 1)}>{strings.tourNext}</Button>}
+        </div>
+      </DialogContent>
     </Dialog>
   );
 }

@@ -1,29 +1,32 @@
-import {
-  Button, Dialog, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, DialogTrigger,
-  Field, Input, mergeClasses, Spinner, Switch, Tab, TabList,
-} from '@fluentui/react-components';
-import { AppMessageBar } from '../../components/shared/AppMessageBar';
+import { SettingsIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { AppDropdown } from '../../components/shared/AppDropdown';
-import strings from '../../constant/en-us.json';
-import {
-  defaultLlmSettings, getLlmProvider, getMissingFields,
-  llmProviders, urlFields, validateServiceUrl,
-} from '../../services/llm/providerRegistry';
-import { LlmRequestError, testConnection } from '../../services/llm/llmService';
-import { useSettingsDialogStyles } from '../../styles/SettingsDialog.styles';
-import type { llmCustomProtocol, llmSettingField, ServiceUrlError } from '../../types/llm.types';
-import type { AppSettings, SettingsDialogProps, ThemePreference } from '../../types/utils.types';
+import { Button } from '@/components/ui/Button';
+import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTitle, DialogTrigger } from '@/components/ui/Dialog';
+import { Field } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import { MessageBar } from '@/components/ui/MessageBar';
+import { Select } from '@/components/ui/Select';
+import { Spinner } from '@/components/ui/Spinner';
+import { Switch } from '@/components/ui/Switch';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
+import { Tooltip } from '@/components/ui/Tooltip';
+import strings from '@/constant/en-us.json';
+import { defaultProviderSettings, providers, urlFields } from '@/constant/providers';
+import { ModelRequestError, testConnection } from '@/services/llmService';
+import type { SettingsDialogProps } from '@/types/component.types';
+import type { CustomProtocol, ProviderField, ProviderId, UrlError } from '@/types/provider.types';
+import { getMissingFields, getProvider, getUrlError } from '@/utils/providerSettings';
+import type { AppSettings, ThemePreference } from '@/utils/storage';
 
 const themes: ThemePreference[] = ['system', 'light', 'dark'];
 const themeOptions = themes.map((value) => ({ value, label: strings[value] }));
-const providerOptions = llmProviders.map(({ id, label }) => ({ value: id, label }));
-const protocolOptions: readonly { value: llmCustomProtocol; label: string }[] = [
+const providerOptions = providers.map(({ id, label }) => ({ value: id, label }));
+const protocolOptions: readonly { value: CustomProtocol; label: string }[] = [
   { value: 'openai-compatible', label: strings.openAiCompatible },
   { value: 'anthropic', label: strings.anthropicMessages },
 ];
 
-const fieldLabels: Record<llmSettingField, string> = {
+const fieldLabels: Record<ProviderField, string> = {
   endpoint: strings.endpoint,
   deployment: strings.deployment,
   apiVersion: strings.apiVersion,
@@ -33,213 +36,209 @@ const fieldLabels: Record<llmSettingField, string> = {
   apiKey: strings.apiKey,
 };
 
-const fieldPlaceholders: Partial<Record<llmSettingField, string>> = {
+const fieldPlaceholders: Partial<Record<ProviderField, string>> = {
   endpoint: strings.endpointPlaceholder,
   baseUrl: strings.baseUrlPlaceholder,
 };
 
-const urlErrorMessages: Record<ServiceUrlError, string> = {
+const urlErrorMessages: Record<UrlError, string> = {
   invalidUrl: strings.invalidUrl,
   httpsRequired: strings.httpsRequired,
 };
 
+const anthropicBaseUrl = 'https://api.anthropic.com/v1';
+
+function getBaseUrl(protocol: CustomProtocol, currentUrl: string) {
+  if (protocol === 'anthropic') return currentUrl || anthropicBaseUrl;
+  return currentUrl === anthropicBaseUrl ? '' : currentUrl;
+}
+
+function getInputType(field: ProviderField) {
+  if (field === 'apiKey') return 'password';
+  return urlFields.has(field) ? 'url' : 'text';
+}
+
 interface TestStatus {
-  intent: 'info' | 'success' | 'error';
+  type: 'info' | 'success' | 'error';
   message: string;
 }
 
-export function SettingsDialog({ trigger, settings, storageError, onSave }: SettingsDialogProps) {
-  const styles = useSettingsDialogStyles();
-  const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState<'provider' | 'general'>('provider');
+export function SettingsDialog({ settings, storageError, onSave }: SettingsDialogProps) {
+  const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState<AppSettings>(settings);
   const [testStatus, setTestStatus] = useState<TestStatus>();
-  const testController = useRef<AbortController | null>(null);
+  const currentTest = useRef<AbortController | null>(null);
 
-  const provider = getLlmProvider(draft.llm.provider);
+  const provider = getProvider(draft.llm.provider);
   const usesDefaultModel = provider.id === 'default';
-  const isTesting = testStatus?.intent === 'info';
-  const getUrlError = (field: llmSettingField) =>
-    urlFields.has(field) && draft.llm[field].trim() ? validateServiceUrl(draft.llm[field]) : undefined;
-  const hasUrlError = provider.fields.some((field) => getUrlError(field));
+  const isTesting = testStatus?.type === 'info';
+  const getFieldError = (field: ProviderField) =>
+    urlFields.has(field) && draft.llm[field].trim() ? getUrlError(draft.llm[field]) : undefined;
+  const hasUrlError = provider.fields.some((field) => getFieldError(field));
   const hasMissingFields = getMissingFields(draft.llm).length > 0;
 
   function stopTest() {
-    testController.current?.abort();
-    testController.current = null;
+    currentTest.current?.abort();
+    currentTest.current = null;
     setTestStatus(undefined);
   }
 
-  useEffect(() => () => testController.current?.abort(), []);
+  useEffect(() => () => currentTest.current?.abort(), []);
 
-  function updateField(field: Exclude<llmSettingField, 'customProtocol'>, value: string) {
+  function updateField(field: Exclude<ProviderField, 'customProtocol'>, value: string) {
     stopTest();
     setDraft((current) => ({ ...current, llm: { ...current.llm, [field]: value } }));
   }
 
-  function updateCustomProtocol(value: llmCustomProtocol) {
+  function updateCustomProtocol(value: CustomProtocol) {
     stopTest();
     setDraft((current) => ({
       ...current,
       llm: {
         ...current.llm,
         customProtocol: value,
-        baseUrl: value === 'anthropic'
-          ? current.llm.baseUrl || 'https://api.anthropic.com/v1'
-          : current.llm.baseUrl === 'https://api.anthropic.com/v1' ? '' : current.llm.baseUrl,
+        baseUrl: getBaseUrl(value, current.llm.baseUrl),
       },
+    }));
+  }
+
+  function changeProvider(provider: ProviderId) {
+    stopTest();
+    setDraft((current) => ({
+      ...current,
+      llm: { ...defaultProviderSettings, provider },
+      rememberKey: provider !== 'default' && current.rememberKey,
     }));
   }
 
   async function runTest() {
     stopTest();
-    const controller = new AbortController();
-    testController.current = controller;
-    setTestStatus({ intent: 'info', message: strings.testingConnection });
+    const thisTest = new AbortController();
+    currentTest.current = thisTest;
+    setTestStatus({ type: 'info', message: strings.testingConnection });
 
     try {
-      await testConnection(draft.llm, controller.signal);
-      if (testController.current === controller) {
-        setTestStatus({ intent: 'success', message: strings.connectionSucceeded });
+      await testConnection(draft.llm, thisTest.signal);
+      if (currentTest.current === thisTest) {
+        setTestStatus({ type: 'success', message: strings.connectionSucceeded });
       }
     } catch (error) {
-      if (testController.current !== controller) return;
+      if (currentTest.current !== thisTest) return;
       setTestStatus({
-        intent: 'error',
-        message: error instanceof LlmRequestError ? error.message : strings.llmUnexpected,
+        type: 'error',
+        message: error instanceof ModelRequestError ? error.message : strings.llmUnexpected,
       });
     } finally {
-      if (testController.current === controller) testController.current = null;
+      if (currentTest.current === thisTest) currentTest.current = null;
     }
+  }
+
+  function handleOpenChange(shouldOpen: boolean) {
+    if (shouldOpen) setDraft(settings);
+    else stopTest();
+    setIsOpen(shouldOpen);
   }
 
   function save() {
     if (hasUrlError) return;
     stopTest();
-    if (onSave(draft)) setOpen(false);
+    if (onSave(draft)) setIsOpen(false);
+  }
+
+  function renderProviderField(field: ProviderField) {
+    const inputId = `provider-${field}`;
+    const urlError = getFieldError(field);
+    const isAccessToken = field === 'apiKey' && provider.id === 'hugging-face';
+    const usesAnthropicUrl = field === 'baseUrl' && draft.llm.customProtocol === 'anthropic';
+    const hint = field === 'baseUrl' ? strings.baseUrlHint : undefined;
+
+    return (
+      <Field
+        key={`${provider.id}-${field}`}
+        inputId={inputId}
+        label={isAccessToken ? strings.accessToken : fieldLabels[field]}
+        hint={hint}
+        error={urlError && urlErrorMessages[urlError]}
+        isRequired={!provider.optionalFields?.includes(field)}
+      >
+        {field === 'customProtocol' ? (
+          <Select id={inputId} value={draft.llm.customProtocol} options={protocolOptions} onChange={updateCustomProtocol} />
+        ) : (
+          <Input
+            id={inputId}
+            type={getInputType(field)}
+            autoComplete="off"
+            placeholder={usesAnthropicUrl ? anthropicBaseUrl : fieldPlaceholders[field]}
+            aria-invalid={urlError !== undefined}
+            aria-describedby={urlError ? `${inputId}-error` : hint && `${inputId}-hint`}
+            value={draft.llm[field]}
+            onChange={(event) => updateField(field, event.target.value)}
+          />
+        )}
+      </Field>
+    );
   }
 
   return (
-    <Dialog open={open} onOpenChange={(_, data) => {
-      if (data.open) {
-        setTab('provider');
-        setDraft(settings);
-      } else {
-        stopTest();
-      }
-      setOpen(data.open);
-    }}>
-      <DialogTrigger disableButtonEnhancement>{trigger}</DialogTrigger>
-      <DialogSurface>
-        <DialogBody>
-          <DialogTitle>{strings.settings}</DialogTitle>
-          <DialogContent className={styles.content}>
-            <TabList className={styles.tabs} aria-label={strings.settings} selectedValue={tab} onTabSelect={(_, data) => {
-              if (data.value === 'provider' || data.value === 'general') setTab(data.value);
-            }}>
-              <Tab id="provider-tab" value="provider" aria-controls="provider-panel">{strings.providerTab}</Tab>
-              <Tab id="general-tab" value="general" aria-controls="general-panel">{strings.generalTab}</Tab>
-            </TabList>
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+      <Tooltip text={strings.settings}>
+        <DialogTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label={strings.settings}><SettingsIcon /></Button>
+        </DialogTrigger>
+      </Tooltip>
+      <DialogContent>
+        <DialogTitle>{strings.settings}</DialogTitle>
+        <Tabs defaultValue="provider">
+          <TabsList aria-label={strings.settings}>
+            <TabsTrigger value="provider">{strings.providerTab}</TabsTrigger>
+            <TabsTrigger value="general">{strings.generalTab}</TabsTrigger>
+          </TabsList>
 
-            <div
-              id="provider-panel"
-              role="tabpanel"
-              aria-labelledby="provider-tab"
-              className={mergeClasses(styles.panel, tab !== 'provider' && styles.hiddenPanel)}
-              hidden={tab !== 'provider'}
-            >
-              <Field label={strings.provider}>
-                <AppDropdown
-                  value={draft.llm.provider}
-                  options={providerOptions}
-                  onChange={(providerId) => {
-                    stopTest();
-                    setDraft((current) => ({
-                      ...current,
-                      llm: { ...defaultLlmSettings, provider: providerId },
-                      rememberKey: providerId === 'default' ? false : current.rememberKey,
-                    }));
-                  }}
-                />
-              </Field>
+          <TabsContent value="provider" className="grid gap-3 pt-5 pb-2">
+            <Field inputId="provider" label={strings.provider}>
+              <Select id="provider" value={draft.llm.provider} options={providerOptions} onChange={changeProvider} />
+            </Field>
+            {provider.fields.map(renderProviderField)}
 
-              {provider.fields.map((field) => {
-                const urlError = getUrlError(field);
-                const isHuggingFace = draft.llm.provider === 'hugging-face';
-                const label = field === 'apiKey' && isHuggingFace ? strings.accessToken : fieldLabels[field];
-                const hint = field === 'baseUrl' ? strings.baseUrlHint : undefined;
+            {!usesDefaultModel && (
+              <div className="grid gap-1">
+                <Switch
+                  checked={draft.rememberKey}
+                  onChange={(rememberKey) => setDraft((current) => ({ ...current, rememberKey }))}
+                >
+                  {strings.remember}
+                </Switch>
+                <p className="text-xs text-muted-foreground">{strings.rememberHelp}</p>
+              </div>
+            )}
 
-                return (
-                  <Field
-                    key={`${draft.llm.provider}-${field}`}
-                    label={label}
-                    required={!provider.optionalFields?.includes(field)}
-                    hint={hint}
-                    validationState={urlError ? 'error' : 'none'}
-                    validationMessage={urlError ? urlErrorMessages[urlError] : undefined}
-                  >
-                    {field === 'customProtocol' ? (
-                      <AppDropdown value={draft.llm.customProtocol} options={protocolOptions} onChange={updateCustomProtocol} />
-                    ) : (
-                      <Input
-                        type={field === 'apiKey' ? 'password' : urlFields.has(field) ? 'url' : 'text'}
-                        autoComplete="off"
-                        placeholder={
-                          field === 'baseUrl' && draft.llm.customProtocol === 'anthropic'
-                            ? 'https://api.anthropic.com/v1'
-                            : fieldPlaceholders[field]
-                        }
-                        value={draft.llm[field]}
-                        onChange={(_, data) => updateField(field, data.value)}
-                      />
-                    )}
-                  </Field>
-                );
-              })}
-
-              {!usesDefaultModel && <Field hint={strings.rememberHelp}>
-                <Switch label={strings.remember} checked={draft.rememberKey} onChange={(_, data) => {
-                  setDraft((current) => ({ ...current, rememberKey: data.checked }));
-                }} />
-              </Field>}
-
-              <Field hint={strings.testConnectionHint}>
-                <div>
-                  <Button
-                    icon={isTesting ? <Spinner size="tiny" /> : undefined}
-                    disabled={isTesting || hasUrlError || hasMissingFields}
-                    onClick={() => { void runTest(); }}
-                  >
-                    {strings.testConnection}
-                  </Button>
-                </div>
-              </Field>
-              {testStatus && <AppMessageBar intent={testStatus.intent}>{testStatus.message}</AppMessageBar>}
-              {storageError && <AppMessageBar intent="error">{storageError}</AppMessageBar>}
+            <div className="grid justify-items-start gap-1">
+              <Button disabled={isTesting || hasUrlError || hasMissingFields} onClick={() => { void runTest(); }}>
+                {isTesting && <Spinner />}
+                {strings.testConnection}
+              </Button>
+              <p className="text-xs text-muted-foreground">{strings.testConnectionHint}</p>
             </div>
+            {testStatus && <MessageBar type={testStatus.type}>{testStatus.message}</MessageBar>}
+            {storageError && <MessageBar type="error">{storageError}</MessageBar>}
+          </TabsContent>
 
-            <div
-              id="general-panel"
-              role="tabpanel"
-              aria-labelledby="general-tab"
-              className={mergeClasses(styles.panel, tab !== 'general' && styles.hiddenPanel)}
-              hidden={tab !== 'general'}
-            >
-              <Field label={strings.theme}>
-                <AppDropdown
-                  value={draft.theme}
-                  options={themeOptions}
-                  onChange={(theme) => setDraft((current) => ({ ...current, theme }))}
-                />
-              </Field>
-            </div>
-          </DialogContent>
-          <DialogActions>
-            <DialogTrigger disableButtonEnhancement><Button>{strings.cancel}</Button></DialogTrigger>
-            <Button appearance="primary" disabled={hasUrlError} onClick={save}>{strings.save}</Button>
-          </DialogActions>
-        </DialogBody>
-      </DialogSurface>
+          <TabsContent value="general" className="pt-5 pb-2">
+            <Field inputId="theme" label={strings.theme}>
+              <Select
+                id="theme"
+                value={draft.theme}
+                options={themeOptions}
+                onChange={(theme) => setDraft((current) => ({ ...current, theme }))}
+              />
+            </Field>
+          </TabsContent>
+        </Tabs>
+        <DialogFooter>
+          <DialogClose asChild><Button>{strings.cancel}</Button></DialogClose>
+          <Button variant="primary" disabled={hasUrlError} onClick={save}>{strings.save}</Button>
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   );
 }
