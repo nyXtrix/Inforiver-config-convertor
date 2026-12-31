@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { InfoIcon, SearchIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
+import { SearchIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
@@ -29,25 +29,18 @@ function matchesSearch({ page, title, fields, typeName }: VisualItem, searchText
   return visualText.includes(searchText.trim().toLowerCase());
 }
 
-function listTypeNames(items: VisualItem[]) {
-  const countByType = new Map<string, number>();
-  items.forEach(({ typeName }) => countByType.set(typeName, (countByType.get(typeName) ?? 0) + 1));
-  return [...countByType].map(([typeName, count]) => (count > 1 ? `${typeName} (${count})` : typeName)).join(', ');
-}
-
 export function ChooseVisualsDialog({ file, onCancel, onConfirm }: ChooseVisualsDialogProps) {
   const items = useMemo<VisualItem[]>(
     () => file.visuals.map((visual, index) => ({ ...describeVisual(visual), index })),
     [file.visuals],
   );
-  const supportedItems = items.filter((item) => item.isSupported);
   const pageCount = new Set(items.map(({ page }) => page).filter(Boolean)).size;
 
   const listElement = useRef<HTMLDivElement>(null);
   const [listHeight, setListHeight] = useState<number>();
   const [searchText, setSearchText] = useState('');
   const [selectedIndexes, setSelectedIndexes] = useState(
-    () => new Set(file.selectedIndexes ?? supportedItems.map(({ index }) => index)),
+    () => new Set(file.selectedIndexes ?? items.filter((item) => item.isInforiver).map(({ index }) => index)),
   );
 
   const visibleItems = items.filter((item) => matchesSearch(item, searchText));
@@ -61,7 +54,7 @@ export function ChooseVisualsDialog({ file, onCancel, onConfirm }: ChooseVisuals
 
   function selectItems(itemsToChange: VisualItem[], isSelected: boolean) {
     const newIndexes = new Set(selectedIndexes);
-    itemsToChange.filter((item) => item.isSupported).forEach(({ index }) => {
+    itemsToChange.forEach(({ index }) => {
       if (isSelected) newIndexes.add(index);
       else newIndexes.delete(index);
     });
@@ -69,10 +62,9 @@ export function ChooseVisualsDialog({ file, onCancel, onConfirm }: ChooseVisuals
   }
 
   function getGroupState(group: VisualItem[]) {
-    const supportedGroup = group.filter((item) => item.isSupported);
-    const selectedCount = supportedGroup.filter(({ index }) => selectedIndexes.has(index)).length;
+    const selectedCount = group.filter(({ index }) => selectedIndexes.has(index)).length;
     if (selectedCount === 0) return false;
-    return selectedCount === supportedGroup.length ? true : 'indeterminate';
+    return selectedCount === group.length ? true : 'indeterminate';
   }
 
   function renderVisual(item: VisualItem) {
@@ -102,18 +94,7 @@ export function ChooseVisualsDialog({ file, onCancel, onConfirm }: ChooseVisuals
   }
 
   function renderVisuals(group: VisualItem[], className?: string) {
-    const unsupportedItems = group.filter((item) => !item.isSupported);
-    return (
-      <div className={cn('py-1', className)}>
-        {group.filter((item) => item.isSupported).map(renderVisual)}
-        {unsupportedItems.length > 0 && (
-          <p className="flex gap-1 p-2 text-xs text-muted-foreground">
-            <InfoIcon className="size-4 shrink-0" aria-hidden />
-            {strings.visualsUnsupported.replace('{visuals}', () => listTypeNames(unsupportedItems))}
-          </p>
-        )}
-      </div>
-    );
+    return <div className={cn('py-1', className)}>{group.map(renderVisual)}</div>;
   }
 
   function renderPage(page: string | undefined) {
@@ -121,11 +102,10 @@ export function ChooseVisualsDialog({ file, onCancel, onConfirm }: ChooseVisuals
     if (!pageCount) return <div key="visuals">{renderVisuals(group)}</div>;
 
     const pageName = page ?? strings.markdownUnknownPage;
-    const hasCheckbox = pageCount > 1 && group.some((item) => item.isSupported);
     return (
       <div key={pageName} role="group" aria-label={pageName}>
         <div className="sticky top-0 z-10 flex items-center justify-between bg-muted pr-2">
-          {hasCheckbox ? (
+          {pageCount > 1 ? (
             <Checkbox checked={getGroupState(group)} onChange={(isChecked) => selectItems(group, isChecked)}>
               <span className="font-semibold">{pageName}</span>
             </Checkbox>
@@ -170,22 +150,20 @@ export function ChooseVisualsDialog({ file, onCancel, onConfirm }: ChooseVisuals
         </div>
 
         <div className="flex min-h-0 flex-col">
-          {supportedItems.length > 0 && (
-            <div className="flex items-center justify-between pr-2">
-              <Checkbox
-                checked={getGroupState(visibleItems)}
-                disabled={!visibleItems.some((item) => item.isSupported)}
-                onChange={(isChecked) => selectItems(visibleItems, isChecked)}
-              >
-                {strings.selectAll}
-              </Checkbox>
-              <span className="text-xs text-muted-foreground" role="status">
-                {strings.selectedCount
-                  .replace('{selected}', String(selectedIndexes.size))
-                  .replace('{total}', String(supportedItems.length))}
-              </span>
-            </div>
-          )}
+          <div className="flex items-center justify-between pr-2">
+            <Checkbox
+              checked={getGroupState(visibleItems)}
+              disabled={!visibleItems.length}
+              onChange={(isChecked) => selectItems(visibleItems, isChecked)}
+            >
+              {strings.selectAll}
+            </Checkbox>
+            <span className="text-xs text-muted-foreground" role="status">
+              {strings.selectedCount
+                .replace('{selected}', String(selectedIndexes.size))
+                .replace('{total}', String(items.length))}
+            </span>
+          </div>
           <div
             ref={listElement}
             className="min-h-0 overflow-y-auto border-y"

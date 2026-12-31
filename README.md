@@ -1,6 +1,6 @@
 # Inforiver Config Converter
 
-Converts Inforiver Matrix and Charts configurations into readable Markdown briefs that can be used to recreate the visual in Plan. The conversion is done by a large language model (LLM) guided by Markdown skill files.
+Converts Inforiver and Power BI visual configurations into readable Markdown briefs that can be used to recreate the visual in Plan. The conversion is done by a large language model (LLM) guided by Markdown skill files.
 
 Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and shadcn/ui components (Radix UI).
 
@@ -9,8 +9,8 @@ Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and sh
 ## Features
 
 - **Input:** paste a visual config, browse for a file, or drag and drop a `.json` or `.pbix` file. After an import, choose the visuals or remove the file before you type another config. The config is read-only while Markdown is generating. Press Cmd+F or Ctrl+F in the editor to search the config, or to replace text in it.
-- **Choose visuals:** when a file has more than one visual, a dialog lists them by page so you can convert only the pages or visuals you need. Visuals that are not supported yet are counted but cannot be selected.
-- **PBIX import:** finds every visual that has data fields (built-in or custom) across all report pages; text boxes, shapes, images, and buttons are skipped. Formatting expressions are converted to plain values, and the briefs are grouped by page. The PBIX must use the enhanced report format (PBIR).
+- **Choose visuals:** when a file has more than one visual, a dialog lists them by page so you can convert only the pages or visuals you need. Only Inforiver visuals are selected at first; you can select any other visual too.
+- **PBIX import:** finds every visual (Inforiver, built-in, or custom) across all report pages, including text boxes, shapes, images, and buttons. Formatting expressions are converted to plain values, and the briefs are grouped by page. The PBIX must use the enhanced report format (PBIR).
 - **Multiple visuals:** a JSON array of visual configs is converted one visual at a time, with progress shown.
 - **Output:** Markdown preview with copy and download.
 - **LLM providers:** Default (server-configured), OpenAI, Azure OpenAI, Hugging Face, and Custom (OpenAI-compatible or Anthropic Messages API).
@@ -85,7 +85,7 @@ Stop any other process using port 5178 before starting. The production server bi
 4. If you add a custom domain, list it in `APP_ALLOWED_HOSTS`.
 5. Redeploy after changing environment variables.
 
-Custom providers on `localhost` cannot be reached from Vercel. Long conversions are limited by the function duration of your Vercel plan.
+Custom providers on `localhost` cannot be reached from Vercel. A conversion on Vercel can take up to 290 seconds per visual, because the Hobby plan stops a function after 300 seconds. On your own computer the limit is 500 seconds.
 
 ## LLM providers
 
@@ -101,7 +101,7 @@ Every provider is called through the same server route, `POST /api/model`. The b
 
 **Test connection** in Settings sends a short fixed prompt, not your config. The provider may charge for this request.
 
-Provider requests time out after 500 seconds.
+Provider requests time out after 500 seconds, or 290 seconds on Vercel.
 
 ## Security and data handling
 
@@ -116,12 +116,12 @@ Provider requests time out after 500 seconds.
 
 The conversion rules live in `src/server/skills/config-to-markdown`, which contains only Markdown:
 
-- `SKILL.md` tells the model how to identify the visual and which specialist skill to follow.
-- `references/` has one specialist skill per visual family: Inforiver Matrix and Inforiver Charts.
+- `SKILL.md` tells the model how to identify the visual and which skill to follow.
+- `references/` has one skill per visual family: Inforiver Matrix, Inforiver Charts, and
+  `unknown-visuals.md` for all Power BI and custom visuals.
 
 All skill files are sent together as the system prompt, and each visual is one model request. The
-model picks the specialist and writes the whole brief, so review the result for large configurations.
-Visuals that match no specialist are skipped with a notice, but they still use one short request.
+model picks the skill and writes the whole brief, so review the result for large configurations.
 
 To support another visual family, add its Markdown reference, add a row to the table in `SKILL.md`,
 and add the file to `skillPrompt` in `src/server/modelProvider.ts`.

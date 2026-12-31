@@ -6,8 +6,8 @@ import type { ChatMessage } from '../../../types/provider.types';
 import { isObject } from '../../../utils/json';
 import { getMissingFields, isProviderSettings } from '../../../utils/providerSettings';
 
-// Must be longer than the provider timeout
-export const maxDuration = 510;
+// Vercel Hobby allows at most 300 seconds
+export const maxDuration = 300;
 
 const defaultModelErrorHeaders = { 'X-Default-Model-Unconfigured': '1' };
 

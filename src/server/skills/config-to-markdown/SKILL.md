@@ -10,6 +10,7 @@ matter.
 
 | If the configuration has | Use this skill |
 | --- | --- |
+| `visualName` | [Other Visuals](references/unknown-visuals.md) |
 | `layout: HIERARCHICAL` | [Inforiver Matrix](references/inforiver-matrix.md) |
 | `templateConfig.template: Matrix` or `templateConfig.type: financial` | [Inforiver Matrix](references/inforiver-matrix.md) |
 | `template.id: MATRIX` or `template.id: TABLE` | [Inforiver Matrix](references/inforiver-matrix.md) |
@@ -18,11 +19,12 @@ matter.
 | `meta.visualType` that starts with `inforiverPremium` | [Inforiver Matrix](references/inforiver-matrix.md) |
 | `totalUtility`, `manageMeasures`, or `calculatedColumns` | [Inforiver Matrix](references/inforiver-matrix.md) |
 
-If no row is true, reply with only this word: `UNSUPPORTED_VISUAL`
+If no row is true, use [Other Visuals](references/unknown-visuals.md). Always write a brief, also when
+you do not know the visual.
 
 ## Step 2: Fill the template
 
-Use only the template of the skill you chose. Ignore the other skill.
+Use only the template of the skill you chose. Ignore the other skills.
 
 1. Copy the template headings and lines in the same order.
 2. Replace each `<key>` with the value of that key in the configuration. Copy the value exactly.

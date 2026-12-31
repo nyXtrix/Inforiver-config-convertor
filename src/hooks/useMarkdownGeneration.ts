@@ -13,12 +13,6 @@ function getErrorMessage(error: unknown) {
   return strings.llmUnexpected;
 }
 
-function getSkippedMessage(skippedCount: number, briefCount: number) {
-  if (!skippedCount) return '';
-  if (!briefCount) return strings.configUnsupportedVisual;
-  return strings.configUnsupportedVisualsSkipped.replace('{count}', String(skippedCount));
-}
-
 export function useMarkdownGeneration(providerSettings: ProviderSettings) {
   const currentRun = useRef<AbortController | null>(null);
   const [markdown, setMarkdown] = useState('');
@@ -47,18 +41,15 @@ export function useMarkdownGeneration(providerSettings: ProviderSettings) {
     setProgress(noProgress);
 
     const briefs: VisualBrief[] = [];
-    let skippedCount = 0;
     try {
       const visuals = prepareConfig(jsonText);
       for (const [index, { outline, page, pageNumber }] of visuals.entries()) {
         setProgress({ current: index + 1, total: visuals.length });
         const brief = await generateMarkdown(providerSettings, outline, thisRun.signal);
         if (isReplaced()) return;
-        if (brief === undefined) skippedCount++;
-        else briefs.push({ markdown: brief, page, pageNumber });
+        briefs.push({ markdown: brief, page, pageNumber });
       }
       setMarkdown(combineBriefs(briefs));
-      setError(getSkippedMessage(skippedCount, briefs.length));
     } catch (runError) {
       if (isReplaced()) return;
       setMarkdown(combineBriefs(briefs));

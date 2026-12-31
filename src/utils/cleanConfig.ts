@@ -375,8 +375,14 @@ function removeAppState(config: JsonObject, isWholeVisual: boolean): JsonObject 
   });
 }
 
-export function cleanVisualConfig(originalVisual: JsonObject): JsonObject {
+export function isInforiverType(visualType: string) {
+  return /^(?:inforiver|debugVisual)/i.test(visualType);
+}
+
+export function cleanVisualConfig(originalVisual: JsonObject, isInforiver: boolean): JsonObject {
   const visual = removePeople(originalVisual);
+  // Other visuals save only changed settings, so all of them matter
+  if (!isInforiver) return mapValues(visual, removeEmptyValues);
 
   // Pasted visuals have settings at the top level
   const config = isObject(visual.config) ? visual.config : visual;

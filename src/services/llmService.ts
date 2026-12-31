@@ -4,9 +4,6 @@ import type { ModelErrorKind, ModelTask, ProviderSettings } from '../types/provi
 import { isObject, readText } from '../utils/json';
 import { getMissingFields, getProvider, getUrlError } from '../utils/providerSettings';
 
-// Reply defined in SKILL.md
-const unsupportedReplyPattern = /^[`*\s]*UNSUPPORTED_VISUAL\b/;
-
 const errorKindByStatus: Partial<Record<number, ModelErrorKind>> = {
   401: 'unauthorized',
   403: 'forbidden',
@@ -116,10 +113,9 @@ export async function generateMarkdown(
   settings: ProviderSettings,
   visualOutline: string,
   signal?: AbortSignal,
-): Promise<string | undefined> {
+): Promise<string> {
   const reply = await askModel(settings, { type: 'writeBrief', visualOutline }, signal);
-  const markdown = removeCodeFence(reply);
-  return unsupportedReplyPattern.test(markdown) ? undefined : markdown;
+  return removeCodeFence(reply);
 }
 
 export async function testConnection(settings: ProviderSettings, signal?: AbortSignal): Promise<void> {

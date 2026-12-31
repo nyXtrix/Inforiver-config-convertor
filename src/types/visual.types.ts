@@ -5,7 +5,7 @@ export interface VisualSummary {
   title?: string;
   fields: string;
   page?: string;
-  isSupported: boolean;
+  isInforiver: boolean;
   addedItemCount: number;
 }
 

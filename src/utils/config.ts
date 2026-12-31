@@ -1,7 +1,7 @@
 import { parse, type ParseError } from 'jsonc-parser';
 import strings from '../constant/en-us.json';
 import type { PreparedVisual, VisualBrief, VisualSummary } from '../types/visual.types';
-import { cleanVisualConfig } from './cleanConfig';
+import { cleanVisualConfig, isInforiverType } from './cleanConfig';
 import { isObject, readText, type JsonObject } from './json';
 
 function isSingleValue(value: unknown) {
@@ -79,11 +79,38 @@ export function prepareConfig(jsonText: string): PreparedVisual[] {
   const visuals: unknown[] = Array.isArray(value) ? value : [value];
   if (!visuals.length || !visuals.every(isObject)) throw new ConfigInputError(strings.configNotObject);
 
-  return visuals.map((visual) => ({ outline: toOutline(cleanVisualConfig(visual)), ...getPage(visual) }));
+  return visuals.map((visual) => {
+    const { isInforiver, typeName } = describeVisual(visual);
+    const visualName = isInforiver ? {} : { visualName: typeName };
+    return { outline: toOutline({ ...visualName, ...cleanVisualConfig(visual, isInforiver) }), ...getPage(visual) };
+  });
 }
 
 const matrixTemplates = new Set(['matrix', 'table']);
 const matrixSettings = ['templateConfig', 'layout', 'totalUtility', 'manageMeasures', 'calculatedColumns'];
+
+// Names people see in Power BI, when they differ from the saved name
+const powerBiNames: Record<string, string> = {
+  actionButton: 'Button',
+  advancedSlicerVisual: 'Button slicer',
+  aiNarratives: 'Smart narrative',
+  barChart: 'Stacked bar chart',
+  basicShape: 'Shape',
+  columnChart: 'Stacked column chart',
+  hundredPercentStackedAreaChart: '100% stacked area chart',
+  hundredPercentStackedBarChart: '100% stacked bar chart',
+  hundredPercentStackedColumnChart: '100% stacked column chart',
+  keyDriversVisual: 'Key influencers',
+  lineClusteredColumnComboChart: 'Line and clustered column chart',
+  lineStackedColumnComboChart: 'Line and stacked column chart',
+  multiRowCard: 'Multi-row card',
+  pivotTable: 'Matrix',
+  pythonVisual: 'Python visual',
+  qnaVisual: 'Q&A',
+  rdlVisual: 'Paginated report',
+  scriptVisual: 'R visual',
+  textbox: 'Text box',
+};
 
 function toSentenceCase(name: string) {
   const text = name.toLowerCase();
@@ -100,13 +127,25 @@ function getChartName(templateId: string) {
 }
 
 function getVisualTypeName(visualType: string) {
-  const name = visualType
-    .replace(/_?(?:[0-9A-F]{8}_[0-9A-F]{4}_|[0-9A-F]{16}|\d{10}).*$/, '')
+  if (powerBiNames[visualType]) return powerBiNames[visualType];
+  const typeWithoutId = visualType.replace(/_?(?:[0-9A-F]{8}_[0-9A-F]{4}_|[0-9A-F]{16}|\d{10}).*$/, '');
+  const name = typeWithoutId
     .replace(/^PBI_CV$|(?:Ex|Visual)$/, '')
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([a-z])([A-Z])|([A-Z])([A-Z][a-z])/g, '$1$3 $2$4')
     .replace(/_/g, ' ')
     .trim();
-  return name ? toSentenceCase(name) : 'Custom visual';
+  if (!name) return 'Custom visual';
+  const isCustomVisual = typeWithoutId !== visualType;
+  return isCustomVisual ? name.charAt(0).toUpperCase() + name.slice(1) : toSentenceCase(name);
+}
+
+function getTextBoxText(config: JsonObject) {
+  const paragraphs = isObject(config.general) ? config.general.paragraphs : undefined;
+  if (!Array.isArray(paragraphs)) return '';
+  const text = paragraphs.filter(isObject)
+    .flatMap(({ textRuns }) => (Array.isArray(textRuns) ? textRuns.map((run) => readText(run, 'value')) : []))
+    .join('').trim();
+  return text.length > 80 ? `${text.slice(0, 80)}…` : text;
 }
 
 function getInforiverTypeName(config: JsonObject, visualType: string) {
@@ -115,7 +154,7 @@ function getInforiverTypeName(config: JsonObject, visualType: string) {
   const isMatrix = templateId || /^inforiver(?:premium|enterprise)/i.test(visualType)
     || matrixSettings.some((key) => config[key] !== undefined);
   if (isMatrix) return 'Inforiver Matrix';
-  return visualType ? 'Inforiver visual' : 'Unknown visual';
+  return visualType ? 'Inforiver visual' : undefined;
 }
 
 function getFieldLabels(meta: JsonObject, role: string): string[] {
@@ -142,14 +181,14 @@ export function describeVisual(visual: JsonObject): VisualSummary {
   const config = isObject(visual.config) ? visual.config : visual;
   const meta = isObject(visual.meta) ? visual.meta : {};
   const visualType = readText(meta, 'visualType').trim();
-  const isSupported = !visualType || /^(?:inforiver|debugVisual)/i.test(visualType);
+  const inforiverName = !visualType || isInforiverType(visualType) ? getInforiverTypeName(config, visualType) : undefined;
 
   return {
-    typeName: isSupported ? getInforiverTypeName(config, visualType) : getVisualTypeName(visualType),
-    title: readText(config, 'visualContainer', 'title', 'text').trim() || undefined,
+    typeName: inforiverName ?? (visualType ? getVisualTypeName(visualType) : 'Unknown visual'),
+    title: readText(config, 'visualContainer', 'title', 'text').trim() || getTextBoxText(config) || undefined,
     fields: describeFields(meta),
     page: readText(meta, 'page').trim() || undefined,
-    isSupported,
+    isInforiver: inforiverName !== undefined,
     addedItemCount: countItems(config.dynamicRowConfig) + countItems(config.calculatedColumns),
   };
 }

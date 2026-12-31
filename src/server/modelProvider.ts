@@ -5,8 +5,11 @@ import { errorResponse } from './modelApi';
 import mainSkill from './skills/config-to-markdown/SKILL.md';
 import chartsSkill from './skills/config-to-markdown/references/inforiver-charts.md';
 import matrixSkill from './skills/config-to-markdown/references/inforiver-matrix.md';
+import unknownVisualsSkill from './skills/config-to-markdown/references/unknown-visuals.md';
 
-const skillPrompt = [mainSkill, matrixSkill, chartsSkill].map((skill) => skill.trim()).join('\n\n---\n\n');
+const skillPrompt = [mainSkill, matrixSkill, chartsSkill, unknownVisualsSkill]
+  .map((skill) => skill.trim())
+  .join('\n\n---\n\n');
 
 export function buildPrompt(task: ModelTask): ChatMessage[] {
   if (task.type === 'testConnection') {
@@ -33,7 +36,8 @@ export function getDefaultModelConfig() {
   return { apiKey, modelId, endpoint: 'https://openrouter.ai/api/v1/chat/completions' };
 }
 
-const providerTimeoutMs = 500_000;
+// Stop before Vercel ends the request at 300 seconds
+const providerTimeoutMs = process.env.VERCEL ? 290_000 : 500_000;
 
 interface ProviderRequest {
   url: string | URL;
